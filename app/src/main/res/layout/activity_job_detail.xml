@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 岗位详情：评分 / 通勤 / 阶段推进 / JD / 教练搭子。底部固定提问输入栏。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/mcPageBg">
+
+    <LinearLayout
+        android:id="@+id/headBar"
+        style="@style/QqHeadBar">
+        <ImageButton
+            android:id="@+id/btnBack"
+            style="@style/QqHeadIconButton"
+            android:contentDescription="返回"
+            android:src="@drawable/ic_back" />
+        <TextView
+            android:id="@+id/titleText"
+            style="@style/QqHeadTitle"
+            android:text="岗位详情" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/page_margin"
+        android:paddingTop="@dimen/gap_8"
+        android:paddingEnd="@dimen/page_margin"
+        android:paddingBottom="@dimen/gap_8"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- 岗位头卡 -->
+            <LinearLayout style="@style/QqCard">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                    <TextView android:id="@+id/jobAvatar" android:layout_width="34dp" android:layout_height="34dp" android:gravity="center" android:background="@drawable/bg_row_icon" android:textColor="?attr/mcAccentDeep" android:textSize="15sp" android:textStyle="bold" android:text="岗" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="@dimen/gap_12" android:orientation="vertical">
+                        <TextView android:id="@+id/companyText" style="@style/QqBody" android:text="公司待确认" android:textStyle="bold" />
+                        <TextView android:id="@+id/nextAction" style="@style/QqMuted" android:text="下一步：" />
+                    </LinearLayout>
+                    <TextView android:id="@+id/stageChip" style="@style/QqMiniTag" android:text="已保存" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 岗位评分 -->
+            <LinearLayout style="@style/QqCard">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                    <TextView style="@style/QqSectionTitle" android:layout_marginBottom="0dp" android:layout_width="0dp" android:layout_weight="1" android:text="岗位评分" />
+                    <TextView android:id="@+id/scoreChip" style="@style/QqMiniTag" android:text="-- / 100" />
+                </LinearLayout>
+
+                <TextView android:id="@+id/scoreEmpty" style="@style/QqMuted" android:layout_width="match_parent" android:text="还没有评分。填通勤分钟或直接算分。" />
+
+                <LinearLayout android:id="@+id/scoreBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false">
+                        <TextView android:id="@+id/scoreTotal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="28sp" android:textStyle="bold" android:textColor="?attr/mcAccentDeep" android:text="0" />
+                        <TextView android:id="@+id/scoreVersion" style="@style/QqMuted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom" android:paddingBottom="4dp" android:text=" / 100" />
+                    </LinearLayout>
+
+                    <ProgressBar
+                        android:id="@+id/scoreProgress"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="8dp"
+                        android:layout_marginTop="@dimen/gap_8"
+                        android:max="100"
+                        android:progress="0" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/scoreBreakdown"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/gap_8"
+                        android:nestedScrollingEnabled="false"
+                        android:overScrollMode="never" />
+
+                    <TextView android:id="@+id/scoreRisks" style="@style/QqInfoBanner.Warn" android:layout_width="match_parent" android:layout_marginTop="@dimen/gap_8" android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 通勤 -->
+            <LinearLayout style="@style/QqCard">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <TextView style="@style/QqSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:text="通勤" />
+                    <TextView style="@style/QqMuted" android:text="确定性计算，不交给模型" />
+                </LinearLayout>
+
+                <TextView android:id="@+id/commuteEmpty" style="@style/QqMuted" android:layout_width="match_parent" android:text="填住处站和公司站，用离线线网算；或直接手填分钟。" />
+
+                <LinearLayout android:id="@+id/commuteBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+                    <TextView android:id="@+id/commuteMinutes" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="22sp" android:textStyle="bold" android:textColor="?attr/mcAccentDeep" android:text="0 分钟" />
+                    <TextView android:id="@+id/commuteMeta" style="@style/QqMuted" android:layout_width="match_parent" android:text="" />
+                    <TextView android:id="@+id/commuteRoute" style="@style/QqMuted" android:layout_width="match_parent" android:text="" />
+                </LinearLayout>
+
+                <EditText android:id="@+id/commuteOrigin" style="@style/QqInput" android:layout_marginTop="@dimen/gap_10" android:hint="住处 / 最近地铁站" />
+                <EditText android:id="@+id/commuteDestination" style="@style/QqInput" android:layout_marginTop="@dimen/gap_8" android:hint="公司站 / 地址（可留空用 JD 字段）" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnEstimateCommute"
+                    style="@style/QqWideButton.Secondary"
+                    android:layout_marginTop="@dimen/gap_8"
+                    android:text="算地铁通勤" />
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="@dimen/gap_8">
+                    <EditText android:id="@+id/manualMinutes" style="@style/QqInput" android:layout_width="0dp" android:layout_weight="1" android:hint="手填分钟" android:inputType="number" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnRescore"
+                        style="@style/QqChipButton"
+                        android:layout_width="wrap_content"
+                        android:layout_weight="0"
+                        android:layout_marginStart="@dimen/gap_8"
+                        android:text="重算分" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 改简历 / 面试 -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnResume"
+                    style="@style/QqChipButton"
+                    android:text="改简历" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnInterview"
+                    style="@style/QqChipButton"
+                    android:layout_marginStart="@dimen/gap_8"
+                    android:text="模拟面试" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAdvance"
+                style="@style/QqWideButton"
+                android:layout_marginTop="@dimen/gap_10"
+                android:text="推进阶段" />
+
+            <!-- JD 原文 -->
+            <LinearLayout style="@style/QqCard" android:layout_marginTop="12dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <TextView style="@style/QqSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:text="JD 原文" />
+                    <TextView android:id="@+id/btnToggleJd" style="@style/QqLinkText" android:text="展开" />
+                </LinearLayout>
+                <TextView android:id="@+id/jdText" style="@style/QqMuted" android:layout_width="match_parent" android:layout_marginTop="@dimen/gap_6" android:maxLines="3" android:ellipsize="end" android:text="" />
+            </LinearLayout>
+
+            <!-- 教练 / 搭子 -->
+            <LinearLayout style="@style/QqCard">
+                <TextView style="@style/QqSectionTitle" android:text="教练 / 搭子" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/modeGroup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:singleSelection="true">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipCoach"
+                        style="@style/QqChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="教练"
+                        android:checked="true" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipBuddy"
+                        style="@style/QqChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="搭子" />
+                </com.google.android.material.chip.ChipGroup>
+
+                <TextView android:id="@+id/modeHint" style="@style/QqMuted" android:layout_width="match_parent" android:text="判断、解释、改写建议。" />
+
+                <TextView android:id="@+id/chatEmpty" style="@style/QqMuted" android:layout_width="match_parent" android:layout_marginTop="@dimen/gap_12" android:text="在底部输入一个问题，回答会按当前岗位上下文生成。" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/chatList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    android:overScrollMode="never" />
+
+                <TextView android:id="@+id/toolNote" style="@style/QqMuted" android:layout_width="match_parent" android:visibility="gone" />
+                <TextView android:id="@+id/errorBanner" style="@style/QqInfoBanner" android:layout_width="match_parent" android:layout_marginTop="@dimen/gap_6" android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- 底部提问栏 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@color/qq_card"
+        android:paddingStart="@dimen/page_margin"
+        android:paddingEnd="@dimen/page_margin"
+        android:paddingTop="@dimen/gap_10"
+        android:paddingBottom="@dimen/gap_10">
+
+        <EditText
+            android:id="@+id/questionInput"
+            style="@style/QqInput"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:hint="问教练"
+            android:maxLines="2"
+            android:text="这个岗位值得投吗？先解释评分和通勤。" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSend"
+            style="@style/QqSendButton"
+            android:layout_marginStart="@dimen/gap_8"
+            android:text="发送" />
+    </LinearLayout>
+</LinearLayout>

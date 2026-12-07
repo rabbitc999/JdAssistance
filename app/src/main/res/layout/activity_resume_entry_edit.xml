@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/mcPageBg">
+
+    <LinearLayout
+        android:id="@+id/headBar"
+        style="@style/QqHeadBar">
+        <ImageButton
+            android:id="@+id/btnBack"
+            style="@style/QqHeadIconButton"
+            android:contentDescription="返回"
+            android:src="@drawable/ic_back" />
+        <TextView style="@style/QqHeadTitle" android:text="编辑经历" />
+        <TextView
+            android:id="@+id/btnSaveEntry"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/gap_8"
+            android:text="保存"
+            android:textColor="@color/qq_blue_dark"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/page_margin"
+        android:paddingTop="@dimen/gap_8"
+        android:paddingEnd="@dimen/page_margin"
+        android:paddingBottom="@dimen/gap_24"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/QqInfoBanner"
+                android:text="只填真实发生过的内容。要点一行一条，时间起止留空其中一段即可。" />
+
+            <LinearLayout style="@style/QqCard" android:layout_marginTop="@dimen/card_space">
+                <EditText android:id="@+id/eTitle" style="@style/QqInput" android:hint="公司 / 学校 / 项目名" />
+                <EditText android:layout_marginTop="12dp" android:id="@+id/eRole" style="@style/QqInput" android:hint="岗位 / 专业 / 项目内容" />
+                <EditText android:layout_marginTop="12dp" android:id="@+id/eStart" style="@style/QqInput" android:hint="起始，如 2022-01" />
+                <EditText android:layout_marginTop="12dp" android:id="@+id/eEnd" style="@style/QqInput" android:hint="结束，如 2024-06 或 至今" />
+                <EditText
+                    android:id="@+id/eDetail"
+                    style="@style/QqInput"
+                    android:layout_marginTop="12dp"
+                    android:gravity="top|start"
+                    android:hint="要点，一行一条"
+                    android:inputType="textMultiLine"
+                    android:minLines="4" />
+                <EditText android:layout_marginTop="12dp" android:id="@+id/eTags" style="@style/QqInput" android:hint="技术栈 / 技能标签，顿号分隔" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/statusBanner"
+                style="@style/QqInfoBanner.Success"
+                android:layout_marginTop="@dimen/gap_10"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

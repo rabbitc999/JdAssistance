@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 简历结构：事实库增删改，底部可从结构生成 md 主稿。全部控件在这里。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/mcPageBg">
+
+    <LinearLayout
+        android:id="@+id/headBar"
+        style="@style/QqHeadBar">
+        <ImageButton
+            android:id="@+id/btnBack"
+            style="@style/QqHeadIconButton"
+            android:contentDescription="返回"
+            android:src="@drawable/ic_back" />
+        <TextView style="@style/QqHeadTitle" android:text="简历结构" />
+        <TextView
+            android:id="@+id/btnSaveStructure"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:padding="@dimen/gap_8"
+            android:text="保存"
+            android:textColor="@color/qq_blue_dark"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/page_margin"
+        android:paddingTop="@dimen/gap_8"
+        android:paddingEnd="@dimen/page_margin"
+        android:paddingBottom="@dimen/gap_24"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/QqInfoBanner"
+                android:text="这里只放真实经历。改动会升简历版本；从结构生成主稿前，原文不会被替换。" />
+
+            <LinearLayout style="@style/QqCard" android:layout_marginTop="@dimen/card_space">
+                <TextView style="@style/QqSectionTitle" android:text="基本信息" />
+                <EditText android:id="@+id/sName" android:layout_marginTop="12dp" style="@style/QqInput" android:hint="姓名" />
+                <EditText android:id="@+id/sIntention" android:layout_marginTop="12dp" style="@style/QqInput" android:hint="目标岗位" />
+                <EditText android:id="@+id/sCity" android:layout_marginTop="12dp" style="@style/QqInput" android:hint="城市" />
+                <EditText android:id="@+id/sPhone" android:layout_marginTop="12dp" style="@style/QqInput" android:hint="电话" />
+                <EditText android:id="@+id/sEmail" android:layout_marginTop="12dp" style="@style/QqInput" android:hint="邮箱" />
+                <EditText android:id="@+id/sMajor" android:layout_marginTop="12dp" style="@style/QqInput" android:hint="专业" />
+                <EditText android:id="@+id/sEducation" android:layout_marginTop="12dp" style="@style/QqInput" android:hint="学历" />
+                <EditText android:id="@+id/sWorkYears" android:layout_marginTop="12dp" style="@style/QqInput" android:hint="工作年限" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/QqCard" android:layout_marginTop="@dimen/card_space">
+                <TextView style="@style/QqSectionTitle" android:text="个人优势" />
+                <EditText
+                    android:id="@+id/sStrengths"
+                    style="@style/QqInput"
+                    android:gravity="top|start"
+                    android:hint="一行一条，只写主简历里已有的事实"
+                    android:inputType="textMultiLine"
+                    android:minLines="3" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/QqCard" android:layout_marginTop="@dimen/card_space">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <TextView style="@style/QqSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:text="项目经历" />
+                    <Button android:id="@+id/btnAddProject" style="@style/QqChipButton" android:text="添加" />
+                </LinearLayout>
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/projectList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    android:overScrollMode="never" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/QqCard" android:layout_marginTop="@dimen/card_space">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <TextView style="@style/QqSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:text="工作经历" />
+                    <Button android:id="@+id/btnAddWork" style="@style/QqChipButton" android:text="添加" />
+                </LinearLayout>
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/workList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    android:overScrollMode="never" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/QqCard" android:layout_marginTop="@dimen/card_space">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <TextView style="@style/QqSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:text="教育经历" />
+                    <Button android:id="@+id/btnAddSchool" style="@style/QqChipButton" android:text="添加" />
+                </LinearLayout>
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/schoolList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    android:overScrollMode="never" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/QqCard" android:layout_marginTop="@dimen/card_space">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <TextView style="@style/QqSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:text="其他经历" />
+                    <Button android:id="@+id/btnAddOtherSection" style="@style/QqChipButton" android:text="添加分区" />
+                </LinearLayout>
+                <TextView
+                    style="@style/QqRowSub"
+                    android:layout_marginTop="12dp"
+                    android:text="社团、志愿者、竞赛、证书等，分区名可自定义" />
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/customSectionList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_8"
+                    android:nestedScrollingEnabled="false"
+                    android:overScrollMode="never" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnGenerate"
+                style="@style/QqWideButton"
+                android:layout_marginTop="@dimen/gap_12"
+                android:text="按结构生成主稿" />
+
+            <Button
+                android:id="@+id/btnOpenDraft"
+                style="@style/QqWideButton.Secondary"
+                android:layout_marginTop="@dimen/gap_8"
+                android:text="编辑 md 主稿" />
+
+            <Button
+                android:id="@+id/btnImportJson"
+                style="@style/QqWideButton.Secondary"
+                android:layout_marginTop="@dimen/gap_8"
+                android:text="导入结构化 JSON 简历" />
+
+            <TextView
+                android:id="@+id/statusBanner"
+                style="@style/QqInfoBanner.Success"
+                android:layout_marginTop="@dimen/gap_10"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

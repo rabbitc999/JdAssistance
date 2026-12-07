@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- md 主稿全屏编辑：结构生成的底稿可在这里继续改，不绕开事实锁。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/mcPageBg">
+
+    <LinearLayout
+        android:id="@+id/headBar"
+        style="@style/QqHeadBar">
+        <ImageButton
+            android:id="@+id/btnBack"
+            style="@style/QqHeadIconButton"
+            android:contentDescription="返回"
+            android:src="@drawable/ic_back" />
+        <TextView
+            android:id="@+id/draftTitle"
+            style="@style/QqHeadTitle"
+            android:text="md 主稿" />
+        <TextView
+            android:id="@+id/btnSaveDraft"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/gap_8"
+            android:text="保存"
+            android:textColor="@color/qq_blue_dark"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <EditText
+        android:id="@+id/draftText"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginStart="@dimen/page_margin"
+        android:layout_marginEnd="@dimen/page_margin"
+        android:layout_marginTop="@dimen/gap_8"
+        android:background="@drawable/bg_card"
+        android:gravity="top|start"
+        android:hint="# 姓名\n## 工作经历…"
+        android:inputType="textMultiLine|textNoSuggestions"
+        android:padding="@dimen/gap_12"
+        android:scrollbars="vertical"
+        android:textSize="12sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="@dimen/page_margin">
+
+        <Button
+            android:id="@+id/btnRegenerate"
+            style="@style/QqChipButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="从结构重生成" />
+
+        <Button
+            android:id="@+id/btnExportPdf"
+            style="@style/QqChipButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/gap_8"
+            android:text="导出 A4 PDF" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/statusBanner"
+        style="@style/QqInfoBanner.Success"
+        android:layout_marginStart="@dimen/page_margin"
+        android:layout_marginEnd="@dimen/page_margin"
+        android:visibility="gone" />
+</LinearLayout>

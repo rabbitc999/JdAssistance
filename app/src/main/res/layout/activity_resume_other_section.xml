@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 自定义经历分区：分区名 + 快捷名称 + 条目列表。全部控件在这里，Activity 只绑定。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/mcPageBg">
+
+    <LinearLayout
+        android:id="@+id/headBar"
+        style="@style/QqHeadBar">
+        <ImageButton
+            android:id="@+id/btnBack"
+            style="@style/QqHeadIconButton"
+            android:contentDescription="返回"
+            android:src="@drawable/ic_back" />
+        <TextView style="@style/QqHeadTitle" android:text="其他经历" />
+        <TextView
+            android:id="@+id/btnSaveSection"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/gap_8"
+            android:text="保存"
+            android:textColor="@color/qq_blue_dark"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/page_margin"
+        android:paddingTop="@dimen/gap_8"
+        android:paddingEnd="@dimen/page_margin"
+        android:paddingBottom="@dimen/gap_24"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/QqInfoBanner"
+                android:text="分区名随便填，比如社团经历、志愿者经历。只放真实发生过的内容；带条目的分区才会进入主稿。" />
+
+            <LinearLayout style="@style/QqCard" android:layout_marginTop="@dimen/card_space">
+                <TextView style="@style/QqSectionTitle" android:text="分区名称" />
+                <EditText
+                    android:id="@+id/sSectionName"
+                    style="@style/QqInput"
+                    android:hint="例如：社团经历 / 志愿者经历" />
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:scrollbars="none">
+                    <LinearLayout
+                        android:layout_marginTop="12dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <Button android:id="@+id/chipClub" style="@style/QqChipButton" android:text="社团经历" />
+                        <Button android:id="@+id/chipAward" style="@style/QqChipButton" android:layout_marginStart="@dimen/gap_6" android:text="竞赛获奖" />
+                        <Button android:id="@+id/chipCertificate" style="@style/QqChipButton" android:layout_marginStart="@dimen/gap_6" android:text="资格证书" />
+                        <Button android:id="@+id/chipIntern" style="@style/QqChipButton" android:layout_marginStart="@dimen/gap_6" android:text="实习经历" />
+                    </LinearLayout>
+                </HorizontalScrollView>
+            </LinearLayout>
+
+            <LinearLayout style="@style/QqCard" android:layout_marginTop="@dimen/card_space">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <TextView style="@style/QqSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:text="经历条目" />
+                    <Button android:id="@+id/btnAddEntry" style="@style/QqChipButton" android:text="添加" />
+                </LinearLayout>
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/sectionEntryList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    android:overScrollMode="never" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnDeleteSection"
+                style="@style/QqWideButton.Secondary"
+                android:layout_marginTop="@dimen/gap_12"
+                android:text="删除整个分区" />
+
+            <TextView
+                android:id="@+id/statusBanner"
+                style="@style/QqInfoBanner.Success"
+                android:layout_marginTop="@dimen/gap_10"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

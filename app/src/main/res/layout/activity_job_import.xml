@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 导入岗位：截图识别 + JD 原文 + 待确认字段。所有字段都在这里，代码只做绑定。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/mcPageBg">
+
+    <LinearLayout
+        android:id="@+id/headBar"
+        style="@style/QqHeadBar">
+        <ImageButton
+            android:id="@+id/btnBack"
+            style="@style/QqHeadIconButton"
+            android:contentDescription="返回"
+            android:src="@drawable/ic_back" />
+
+        <TextView
+            style="@style/QqHeadTitle"
+            android:text="导入岗位" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/page_margin"
+        android:paddingTop="@dimen/gap_8"
+        android:paddingEnd="@dimen/page_margin"
+        android:paddingBottom="@dimen/gap_8"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/QqInfoBanner"
+                android:text="先粘贴或截图，再确认字段。AI 抽取的结果不会自动落库。" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRecognize"
+                style="@style/QqWideButton.Secondary"
+                android:layout_marginTop="@dimen/gap_12"
+                android:text="截图识别" />
+
+            <TextView
+                style="@style/QqMuted"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/gap_8"
+                android:text="也可以从其他 App 系统分享文本进来；文字会自动带到这里。" />
+
+            <!-- JD 原文 -->
+            <LinearLayout style="@style/QqCard"
+                android:layout_marginTop="@dimen/card_space">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <TextView style="@style/QqSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:text="JD 原文" />
+                    <TextView android:id="@+id/jdLength" style="@style/QqMuted" android:text="0 字" />
+                </LinearLayout>
+
+                <EditText
+                    android:id="@+id/jdText"
+                    style="@style/QqInput"
+                    android:layout_marginTop="@dimen/gap_8"
+                    android:gravity="top"
+                    android:hint="粘贴岗位描述"
+                    android:inputType="textMultiLine"
+                    android:minLines="6"
+                    android:maxLines="12" />
+
+                <TextView
+                    style="@style/QqMuted"
+                    android:layout_width="match_parent"
+                    android:layout_marginTop="@dimen/gap_6"
+                    android:text="完整 JD 只存本机；AI 请求只带摘要。" />
+            </LinearLayout>
+
+            <!-- 待确认字段 -->
+            <LinearLayout style="@style/QqCard">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <TextView style="@style/QqSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:text="待确认字段" />
+                    <TextView style="@style/QqMuted" android:text="AI 只提建议" />
+                </LinearLayout>
+
+                <TextView style="@style/QqFormLabel" android:text="职位" />
+                <EditText android:id="@+id/fTitle" style="@style/QqInput" android:hint="职位名称" />
+
+                <TextView style="@style/QqFormLabel" android:text="公司" />
+                <EditText android:id="@+id/fCompany" style="@style/QqInput" android:hint="公司名称" />
+
+                <TextView style="@style/QqFormLabel" android:text="城市" />
+                <EditText android:id="@+id/fCity" style="@style/QqInput" android:hint="城市" />
+
+                <TextView style="@style/QqFormLabel" android:text="区 / 商圈" />
+                <EditText android:id="@+id/fDistrict" style="@style/QqInput" android:hint="区 / 商圈" />
+
+                <TextView style="@style/QqFormLabel" android:text="详细地址" />
+                <EditText android:id="@+id/fAddress" style="@style/QqInput" android:hint="详细地址（算通勤用）" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:baselineAligned="false">
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                        <TextView style="@style/QqFormLabel" android:text="薪资下限 K" />
+                        <EditText android:id="@+id/fSalaryMin" style="@style/QqInput" android:hint="如 20" android:inputType="number" />
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="@dimen/gap_8" android:orientation="vertical">
+                        <TextView style="@style/QqFormLabel" android:text="薪资上限 K" />
+                        <EditText android:id="@+id/fSalaryMax" style="@style/QqInput" android:hint="如 30" android:inputType="number" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView style="@style/QqFormLabel" android:text="经验要求" />
+                <EditText android:id="@+id/fExperience" style="@style/QqInput" android:hint="如 3-5 年" />
+
+                <TextView style="@style/QqFormLabel" android:text="学历" />
+                <EditText android:id="@+id/fEducation" style="@style/QqInput" android:hint="如 本科" />
+
+                <TextView style="@style/QqFormLabel" android:text="技能（逗号分隔）" />
+                <EditText android:id="@+id/fSkills" style="@style/QqInput" android:hint="如 Kotlin、Compose、MVVM" />
+
+                <TextView
+                    android:id="@+id/needsConfirm"
+                    style="@style/QqInfoBanner.Warn"
+                    android:layout_marginTop="@dimen/gap_8"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/errorBanner"
+                style="@style/QqInfoBanner.Danger"
+                android:layout_marginTop="@dimen/gap_8"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/savedBanner"
+                style="@style/QqInfoBanner.Success"
+                android:layout_marginTop="@dimen/gap_8"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@color/qq_card"
+        android:paddingStart="@dimen/page_margin"
+        android:paddingEnd="@dimen/page_margin"
+        android:paddingTop="@dimen/gap_10"
+        android:paddingBottom="@dimen/gap_10">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSave"
+            style="@style/QqWideButton"
+            android:text="保存到投递看板" />
+    </LinearLayout>
+</LinearLayout>

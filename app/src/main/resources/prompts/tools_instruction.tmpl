@@ -1,0 +1,4 @@
+{# 工具清单说明：{{ specs }} 来自 ToolRegistry 的规格表，加减工具只改那边，这里不用动。 #}
+本地确定性工具（需要时只输出 tool_call 字段，不要自己计算）：
+{% for spec in specs %}- {{ spec.name }}({{ spec.args }})：{{ spec.note }}
+{% endfor %}tool_call 形如 {"name":"...","arguments":{"key":"value"}}。

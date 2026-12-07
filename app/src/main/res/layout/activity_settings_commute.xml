@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 通勤助手：高德 Key（加密）+ 住处定位 + 手填兜底。界面全在这里，Activity 只绑定。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/mcPageBg">
+
+    <LinearLayout
+        android:id="@+id/headBar"
+        style="@style/QqHeadBar">
+        <ImageButton
+            android:id="@+id/btnBack"
+            style="@style/QqHeadIconButton"
+            android:contentDescription="返回"
+            android:src="@drawable/ic_back" />
+        <TextView style="@style/QqHeadTitle" android:text="通勤助手" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/page_margin"
+        android:paddingTop="@dimen/gap_8"
+        android:paddingEnd="@dimen/page_margin"
+        android:paddingBottom="@dimen/gap_24"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/QqInfoBanner"
+                android:text="高德只用于把地址换成最近站；没有 Key 或无网络时用下面的手填兜底，通勤时间仍由离线线网计算。" />
+
+            <LinearLayout style="@style/QqCard" android:layout_marginTop="@dimen/card_space">
+                <TextView style="@style/QqSectionTitle" android:text="高德 API Key" />
+                <TextView
+                    style="@style/QqMuted"
+                    android:text="Keystore 加密后存本机，不进备份、不写日志。" />
+                <EditText
+                    android:id="@+id/amapKeyInput"
+                    style="@style/QqInput"
+                    android:layout_marginTop="@dimen/gap_8"
+                    android:hint="可选：粘贴高德 Web 服务 Key"
+                    android:inputType="textPassword"
+                    android:maxLines="1" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_8"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/btnSaveKey"
+                        style="@style/QqChipButton"
+                        android:text="保存 Key" />
+                    <Button
+                        android:id="@+id/btnClearKey"
+                        style="@style/QqChipButton"
+                        android:layout_marginStart="@dimen/gap_8"
+                        android:text="清空" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout style="@style/QqCard" android:layout_marginTop="@dimen/card_space">
+                <TextView style="@style/QqSectionTitle" android:text="我的住处" />
+                <LinearLayout style="@style/QqFieldLine">
+                    <TextView style="@style/QqFieldLabel" android:text="城市" />
+                    <TextView
+                        android:id="@+id/cityText"
+                        style="@style/QqRowSub"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:text="未填写" />
+                </LinearLayout>
+                <LinearLayout style="@style/QqFieldLine">
+                    <TextView style="@style/QqFieldLabel" android:text="详细地址" />
+                    <EditText
+                        android:id="@+id/addressInput"
+                        style="@style/QqInput"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/gap_10"
+                        android:hint="街道、楼栋"
+                        android:inputType="text" />
+                </LinearLayout>
+                <TextView
+                    android:id="@+id/commuteMaxText"
+                    style="@style/QqMuted"
+                    android:text="通勤上限：—" />
+                <Button
+                    android:id="@+id/btnResolve"
+                    style="@style/QqWideButton"
+                    android:layout_marginTop="@dimen/gap_10"
+                    android:text="用高德定位最近站" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/QqCard" android:layout_marginTop="@dimen/card_space">
+                <TextView style="@style/QqSectionTitle" android:text="手填兜底" />
+                <TextView
+                    style="@style/QqMuted"
+                    android:text="没有高德 Key / 解析失败时填这里，同样能算通勤。" />
+                <LinearLayout style="@style/QqFieldLine">
+                    <TextView style="@style/QqFieldLabel" android:text="最近站" />
+                    <EditText
+                        android:id="@+id/stationInput"
+                        style="@style/QqInput"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/gap_10"
+                        android:hint="例如：科技园"
+                        android:inputType="text" />
+                </LinearLayout>
+                <LinearLayout style="@style/QqFieldLine">
+                    <TextView style="@style/QqFieldLabel" android:text="步行米" />
+                    <EditText
+                        android:id="@+id/walkInput"
+                        style="@style/QqInput"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/gap_10"
+                        android:hint="例如：800"
+                        android:inputType="number" />
+                </LinearLayout>
+                <LinearLayout style="@style/QqFieldLine">
+                    <TextView style="@style/QqFieldLabel" android:text="手填分钟" />
+                    <EditText
+                        android:id="@+id/manualInput"
+                        style="@style/QqInput"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/gap_10"
+                        android:hint="无线网时填单程分钟"
+                        android:inputType="number" />
+                </LinearLayout>
+                <Button
+                    android:id="@+id/btnSaveCommute"
+                    style="@style/QqWideButton"
+                    android:layout_marginTop="@dimen/gap_10"
+                    android:text="保存住处通勤" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/statusBanner"
+                style="@style/QqInfoBanner.Success"
+                android:layout_marginTop="@dimen/gap_10"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

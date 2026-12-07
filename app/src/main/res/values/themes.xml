@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!--
+        求职陪跑主主题：只走浅色，避免白卡片 / 灰阶文案在深色下失控。
+        语义色默认值 = 天青；真正取值在 theme_palettes.xml 的 ThemeOverlay.Job.*，
+        由 ThemeStyle.applyTo() 在 Activity 创建前套上。
+    -->
+    <style name="JdTheme" parent="Theme.Material3.Light.NoActionBar">
+        <item name="mcAccent">@color/pal_sky_accent</item>
+        <item name="mcAccentDeep">@color/pal_sky_accent_deep</item>
+        <item name="mcAccentSoft">@color/pal_sky_accent_soft</item>
+        <item name="mcBubble">@color/pal_sky_bubble</item>
+        <item name="mcBubbleDeep">@color/pal_sky_bubble_deep</item>
+        <item name="mcHead">@color/pal_sky_head</item>
+        <item name="mcPageBg">@color/pal_sky_page</item>
+        <item name="mcRipple">@color/pal_sky_ripple</item>
+        <item name="colorPrimary">@color/pal_sky_accent</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/pal_sky_accent_soft</item>
+        <item name="colorOnPrimaryContainer">@color/pal_sky_accent_deep</item>
+        <item name="colorSecondary">@color/pal_sky_bubble_deep</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSurface">@color/qq_card</item>
+        <item name="colorOnSurface">@color/qq_text</item>
+        <item name="colorSurfaceVariant">@color/qq_field</item>
+        <item name="colorOnSurfaceVariant">@color/qq_muted</item>
+        <item name="colorSurfaceContainer">@color/qq_card</item>
+        <item name="colorSurfaceContainerLow">@color/qq_card</item>
+        <item name="colorSurfaceContainerHigh">@color/qq_card</item>
+        <item name="colorSurfaceContainerHighest">@color/qq_card</item>
+        <item name="colorSurfaceContainerLowest">@color/qq_card</item>
+        <item name="colorOutline">@color/qq_line</item>
+        <item name="colorError">@color/qq_danger</item>
+        <item name="android:colorBackground">@color/pal_sky_page</item>
+        <item name="android:windowBackground">@color/pal_sky_page</item>
+        <item name="android:statusBarColor">@color/pal_sky_head</item>
+        <item name="android:navigationBarColor">@color/qq_card</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
+    </style>
+
+    <style name="JdTheme.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Metro.Dialog</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="backgroundTint">@color/qq_card</item>
+        <item name="colorSurface">@color/qq_card</item>
+        <item name="colorSurfaceContainer">@color/qq_card</item>
+    </style>
+
+    <style name="ShapeAppearance.Metro.Dialog" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 面试的一题：题号 + 面试官气泡 + 答题要点 + 我的回答气泡 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_card"
+    android:paddingStart="@dimen/card_padding_h"
+    android:paddingEnd="@dimen/card_padding_h"
+    android:paddingTop="@dimen/card_padding_top"
+    android:paddingBottom="@dimen/card_padding_bottom"
+    android:layout_marginBottom="@dimen/card_space">
+
+    <TextView android:id="@+id/turnIndex" style="@style/QqSectionTitle" android:text="第 1 题" />
+
+    <LinearLayout android:id="@+id/questionRow" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="start">
+        <TextView android:id="@+id/questionText" style="@style/QqBubble.Ai" android:text="" />
+    </LinearLayout>
+
+    <TextView android:id="@+id/turnHint" style="@style/QqInfoBanner" android:layout_width="match_parent" android:layout_marginTop="@dimen/gap_6" android:visibility="gone" />
+
+    <LinearLayout android:id="@+id/answerRow" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="end" android:visibility="gone">
+        <TextView android:id="@+id/answerText" style="@style/QqBubble.User" android:text="" />
+    </LinearLayout>
+</LinearLayout>

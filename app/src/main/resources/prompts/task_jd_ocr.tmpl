@@ -1,0 +1,7 @@
+{# 招聘截图识别：一次把截图读成结构化字段，走 BACKGROUND 场景 + 2000 token 预算。
+   字段名要和 data/db 里的 JdFields 对齐，改名会直接丢字段。 #}
+读取这张招聘截图，只输出一个 JSON 对象，不要输出其它文字。字段：
+title, company, salaryMinK(整数K), salaryMaxK(整数K), salaryMonths,
+city, district, address, experience, education,
+skills(数组), responsibilities(数组), requirements(数组), jdText(截图完整正文，保留换行)。
+看不清的字段填空字符串或 0，数组填 []。不要编造。

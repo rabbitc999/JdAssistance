@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    设置主页：一行一张卡（左侧彩色图标块 + 标题 + 一行说明 + 箭头）。
+    每一行都是独立 Activity，界面写在各自的 layout XML 里。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/mcPageBg">
+
+    <LinearLayout
+        android:id="@+id/headBar"
+        style="@style/QqHeadBar">
+        <ImageButton
+            android:id="@+id/btnBack"
+            style="@style/QqHeadIconButton"
+            android:contentDescription="返回"
+            android:src="@drawable/ic_back" />
+        <TextView style="@style/QqHeadTitle" android:text="设置" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/page_margin"
+        android:paddingTop="@dimen/gap_8"
+        android:paddingEnd="@dimen/page_margin"
+        android:paddingBottom="@dimen/gap_24"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- 我的信息 -->
+            <LinearLayout
+                android:id="@+id/rowProfile"
+                style="@style/QqSettingsRow">
+
+                <ImageView
+                    style="@style/QqRowIcon"
+                    android:src="@drawable/ic_person_add" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="@dimen/gap_12"
+                    android:orientation="vertical">
+
+                    <TextView style="@style/QqRowTitle" android:text="我的信息" />
+                    <TextView
+                        android:id="@+id/profileSummary"
+                        style="@style/QqRowSub"
+                        android:text="城市、住处地铁站、通勤上限" />
+                </LinearLayout>
+
+                <ImageView style="@style/QqRowChevron" />
+            </LinearLayout>
+
+            <!-- 通勤助手 -->
+            <LinearLayout
+                android:id="@+id/rowCommute"
+                style="@style/QqSettingsRow">
+
+                <ImageView
+                    style="@style/QqRowIcon"
+                    android:src="@drawable/ic_link" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="@dimen/gap_12"
+                    android:orientation="vertical">
+
+                    <TextView style="@style/QqRowTitle" android:text="通勤助手" />
+                    <TextView
+                        style="@style/QqRowSub"
+                        android:text="高德 Key、住处定位与手填兜底" />
+                </LinearLayout>
+
+                <ImageView style="@style/QqRowChevron" />
+            </LinearLayout>
+
+            <!-- 配色样式 -->
+            <LinearLayout
+                android:id="@+id/rowPalette"
+                style="@style/QqSettingsRow">
+
+                <ImageView
+                    style="@style/QqRowIcon"
+                    android:src="@drawable/ic_palette" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="@dimen/gap_12"
+                    android:orientation="vertical">
+
+                    <TextView style="@style/QqRowTitle" android:text="配色样式" />
+                    <TextView
+                        android:id="@+id/paletteSummary"
+                        style="@style/QqRowSub"
+                        android:text="只换强调色，正文灰阶不变" />
+                </LinearLayout>
+
+                <ImageView style="@style/QqRowChevron" />
+            </LinearLayout>
+
+            <!-- AI 服务 -->
+            <LinearLayout
+                android:id="@+id/rowAi"
+                style="@style/QqSettingsRow">
+
+                <ImageView
+                    style="@style/QqRowIcon"
+                    android:src="@drawable/ic_robot" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="@dimen/gap_12"
+                    android:orientation="vertical">
+
+                    <TextView style="@style/QqRowTitle" android:text="AI 服务" />
+                    <TextView
+                        android:id="@+id/aiSummary"
+                        style="@style/QqRowSub"
+                        android:text="端点、模型、Key（Keystore 加密）" />
+                </LinearLayout>
+
+                <ImageView style="@style/QqRowChevron" />
+            </LinearLayout>
+
+            <!-- 评分权重 -->
+            <LinearLayout
+                android:id="@+id/rowWeights"
+                style="@style/QqSettingsRow">
+
+                <ImageView
+                    style="@style/QqRowIcon"
+                    android:src="@drawable/ic_memory" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="@dimen/gap_12"
+                    android:orientation="vertical">
+
+                    <TextView style="@style/QqRowTitle" android:text="评分权重" />
+                    <TextView
+                        android:id="@+id/weightsSummary"
+                        style="@style/QqRowSub"
+                        android:text="通勤 20 · 薪资 25 · 匹配 30 · 成长 15 · 风险 10" />
+                </LinearLayout>
+
+                <ImageView style="@style/QqRowChevron" />
+            </LinearLayout>
+
+            <!-- 模板与规则 -->
+            <LinearLayout
+                android:id="@+id/rowTemplates"
+                style="@style/QqSettingsRow">
+
+                <ImageView
+                    style="@style/QqRowIcon"
+                    android:src="@drawable/ic_edit" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="@dimen/gap_12"
+                    android:orientation="vertical">
+
+                    <TextView style="@style/QqRowTitle" android:text="模板与规则" />
+                    <TextView
+                        style="@style/QqRowSub"
+                        android:text="JD 解析词表、正则与 AI 提示词" />
+                </LinearLayout>
+
+                <ImageView style="@style/QqRowChevron" />
+            </LinearLayout>
+
+            <!-- 本地备份 -->
+            <LinearLayout
+                android:id="@+id/rowBackup"
+                style="@style/QqSettingsRow">
+
+                <ImageView
+                    style="@style/QqRowIcon"
+                    android:src="@drawable/ic_export" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="@dimen/gap_12"
+                    android:orientation="vertical">
+
+                    <TextView style="@style/QqRowTitle" android:text="本地备份" />
+                    <TextView style="@style/QqRowSub" android:text="导出 / 导入 JSON，不含 API Key" />
+                </LinearLayout>
+
+                <ImageView style="@style/QqRowChevron" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/QqMuted"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/gap_8"
+                android:gravity="center"
+                android:text="求职陪跑 · 数据只存本机" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 聊天气泡：外层控制左右对齐，内层是气泡本身 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/bubbleRow"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingTop="@dimen/gap_4"
+    android:paddingBottom="@dimen/gap_4">
+
+    <TextView
+        android:id="@+id/bubbleText"
+        style="@style/QqBubble.Ai"
+        android:text="" />
+</LinearLayout>

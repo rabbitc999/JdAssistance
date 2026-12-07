@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 图标底色与标题栏同色，自适应图标的前景是 mipmap/ic_launcher_foreground。 -->
+    <color name="ic_launcher_background">#EAF5FC</color>
+    <!-- 默认「天青」配色；运行时由 ThemeStyle 覆盖语义色。 -->
+    <color name="app_page">#F5F6F8</color>
+    <color name="app_head">#EAF5FC</color>
+</resources>

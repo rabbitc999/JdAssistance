@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AI 服务：预设芯片 + 配置表单 + 已保存服务列表。Key 只进 Keystore。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/mcPageBg">
+
+    <LinearLayout
+        android:id="@+id/headBar"
+        style="@style/QqHeadBar">
+        <ImageButton
+            android:id="@+id/btnBack"
+            style="@style/QqHeadIconButton"
+            android:contentDescription="返回"
+            android:src="@drawable/ic_back" />
+        <TextView style="@style/QqHeadTitle" android:text="AI 服务" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/page_margin"
+        android:paddingTop="@dimen/gap_8"
+        android:paddingEnd="@dimen/page_margin"
+        android:paddingBottom="@dimen/gap_24"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/QqInfoBanner"
+                android:text="兼容 OpenAI Chat Completions 的服务都能接。Key 用 Android Keystore AES-GCM 加密后存本机，备份文件不含 Key。" />
+
+            <!-- 预设服务商 -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_12"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/presetDeepSeek"
+                        style="@style/QqPresetChip"
+                        android:text="DeepSeek" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/presetOpenAi"
+                        style="@style/QqPresetChip"
+                        android:text="OpenAI" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/presetGlm"
+                        style="@style/QqPresetChip"
+                        android:text="智谱 GLM" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/presetQwen"
+                        style="@style/QqPresetChip"
+                        android:text="通义 Qwen" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/presetMoonshot"
+                        style="@style/QqPresetChip"
+                        android:text="Moonshot" />
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <!-- 配置表单 -->
+            <LinearLayout style="@style/QqCard"
+                android:layout_marginTop="@dimen/card_space">
+                <TextView style="@style/QqSectionTitle" android:text="新增 / 覆盖配置" />
+
+                <TextView style="@style/QqFormLabel" android:text="名称" />
+                <EditText
+                    android:id="@+id/fName"
+                    style="@style/QqInput"
+                    android:hint="如 DeepSeek" />
+
+                <TextView style="@style/QqFormLabel" android:text="接口地址" />
+                <EditText
+                    android:id="@+id/fBaseUrl"
+                    style="@style/QqInput"
+                    android:hint="如 https://api.deepseek.com"
+                    android:inputType="textUri" />
+
+                <TextView style="@style/QqFormLabel" android:text="模型" />
+                <EditText
+                    android:id="@+id/fModel"
+                    style="@style/QqInput"
+                    android:hint="如 deepseek-chat" />
+
+                <TextView style="@style/QqFormLabel" android:text="API Key" />
+                <EditText
+                    android:id="@+id/fKey"
+                    style="@style/QqInput"
+                    android:hint="只写入 Keystore，不回显"
+                    android:inputType="textPassword" />
+
+                <TextView style="@style/QqFormLabel" android:text="模型上下文窗口（可选，用于预算裁剪）" />
+                <EditText
+                    android:id="@+id/fContextWindow"
+                    style="@style/QqInput"
+                    android:hint="如 64000"
+                    android:inputType="number" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSaveProvider"
+                    style="@style/QqWideButton"
+                    android:layout_marginTop="@dimen/gap_12"
+                    android:text="保存并测试连接" />
+            </LinearLayout>
+
+            <!-- 已保存服务 -->
+            <TextView style="@style/QqSectionTitle" android:text="已保存的服务" />
+            <TextView
+                android:id="@+id/providerEmpty"
+                style="@style/QqMuted"
+                android:layout_width="match_parent"
+                android:text="还没有配置。先选一个预设，填好 Key 再保存。" />
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/providerList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never" />
+
+            <TextView
+                android:id="@+id/statusBanner"
+                style="@style/QqInfoBanner"
+                android:layout_marginTop="@dimen/gap_8"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    配色样式：五套配色各一行（色点 + 名称 + 一句气质说明 + 当前标记）。
+    只换强调色，正文灰阶与危险色不变。色点直接引用 pal_* 固定色值，
+    因为它本来就是「这套配色是什么颜色」，不该跟着当前主题变。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/mcPageBg">
+
+    <LinearLayout
+        android:id="@+id/headBar"
+        style="@style/QqHeadBar">
+        <ImageButton
+            android:id="@+id/btnBack"
+            style="@style/QqHeadIconButton"
+            android:contentDescription="返回"
+            android:src="@drawable/ic_back" />
+        <TextView style="@style/QqHeadTitle" android:text="配色样式" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/page_margin"
+        android:paddingTop="@dimen/gap_8"
+        android:paddingEnd="@dimen/page_margin"
+        android:paddingBottom="@dimen/gap_24"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/QqInfoBanner"
+                android:text="切换后整个应用立即生效。白卡片、正文灰阶、错误色保持不变。" />
+
+            <LinearLayout style="@style/QqCard"
+                android:layout_marginTop="@dimen/card_space">
+
+                <LinearLayout
+                    android:id="@+id/rowSky"
+                    style="@style/QqRow"
+                    android:paddingTop="@dimen/gap_10"
+                    android:paddingBottom="@dimen/gap_10">
+
+                    <View
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:background="@drawable/bg_style_dot"
+                        android:backgroundTint="@color/pal_sky_accent" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/gap_12"
+                        android:orientation="vertical">
+
+                        <TextView style="@style/QqRowTitle" android:text="天青" />
+                        <TextView style="@style/QqRowSub" android:text="清爽克制，默认配色" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tagSky"
+                        style="@style/QqMiniTag"
+                        android:text="当前"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <View style="@style/QqRowDivider" android:layout_marginStart="0dp" />
+
+                <LinearLayout
+                    android:id="@+id/rowMint"
+                    style="@style/QqRow"
+                    android:paddingTop="@dimen/gap_10"
+                    android:paddingBottom="@dimen/gap_10">
+
+                    <View
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:background="@drawable/bg_style_dot"
+                        android:backgroundTint="@color/pal_mint_accent" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/gap_12"
+                        android:orientation="vertical">
+
+                        <TextView style="@style/QqRowTitle" android:text="薄荷" />
+                        <TextView style="@style/QqRowSub" android:text="安静，适合长时间看" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tagMint"
+                        style="@style/QqMiniTag"
+                        android:text="当前"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <View style="@style/QqRowDivider" android:layout_marginStart="0dp" />
+
+                <LinearLayout
+                    android:id="@+id/rowAmber"
+                    style="@style/QqRow"
+                    android:paddingTop="@dimen/gap_10"
+                    android:paddingBottom="@dimen/gap_10">
+
+                    <View
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:background="@drawable/bg_style_dot"
+                        android:backgroundTint="@color/pal_amber_accent" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/gap_12"
+                        android:orientation="vertical">
+
+                        <TextView style="@style/QqRowTitle" android:text="暖阳" />
+                        <TextView style="@style/QqRowSub" android:text="温暖，偏成熟的日常感" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tagAmber"
+                        style="@style/QqMiniTag"
+                        android:text="当前"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <View style="@style/QqRowDivider" android:layout_marginStart="0dp" />
+
+                <LinearLayout
+                    android:id="@+id/rowTaro"
+                    style="@style/QqRow"
+                    android:paddingTop="@dimen/gap_10"
+                    android:paddingBottom="@dimen/gap_10">
+
+                    <View
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:background="@drawable/bg_style_dot"
+                        android:backgroundTint="@color/pal_taro_accent" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/gap_12"
+                        android:orientation="vertical">
+
+                        <TextView style="@style/QqRowTitle" android:text="香芋" />
+                        <TextView style="@style/QqRowSub" android:text="偏冷紫，界面更安静" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tagTaro"
+                        style="@style/QqMiniTag"
+                        android:text="当前"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <View style="@style/QqRowDivider" android:layout_marginStart="0dp" />
+
+                <LinearLayout
+                    android:id="@+id/rowSakura"
+                    style="@style/QqRow"
+                    android:paddingTop="@dimen/gap_10"
+                    android:paddingBottom="@dimen/gap_10">
+
+                    <View
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:background="@drawable/bg_style_dot"
+                        android:backgroundTint="@color/pal_sakura_accent" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/gap_12"
+                        android:orientation="vertical">
+
+                        <TextView style="@style/QqRowTitle" android:text="樱粉" />
+                        <TextView style="@style/QqRowSub" android:text="偏软的粉色强调" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tagSakura"
+                        style="@style/QqMiniTag"
+                        android:text="当前"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/statusBanner"
+                style="@style/QqInfoBanner.Success"
+                android:layout_marginTop="@dimen/gap_8"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

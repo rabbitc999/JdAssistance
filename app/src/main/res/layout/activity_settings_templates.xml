@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    模板与规则：JD 解析词表 / 正则 + AI 提示词。
+    全部控件写在这里，Activity 只用 ViewBinding 取控件、绑数据；规则表单不动态建 View。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/mcPageBg">
+
+    <LinearLayout
+        android:id="@+id/headBar"
+        style="@style/QqHeadBar">
+        <ImageButton
+            android:id="@+id/btnBack"
+            style="@style/QqHeadIconButton"
+            android:contentDescription="返回"
+            android:src="@drawable/ic_back" />
+        <TextView
+            style="@style/QqHeadTitle"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="模板与规则" />
+        <TextView
+            android:id="@+id/btnSaveTemplates"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/gap_12"
+            android:paddingEnd="@dimen/page_margin"
+            android:paddingTop="@dimen/gap_8"
+            android:paddingBottom="@dimen/gap_8"
+            android:text="保存"
+            android:textColor="@color/qq_blue_dark"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <TextView
+        style="@style/QqInfoBanner"
+        android:text="改完点右上角保存，下次解析 / 生成生效。未保存的修改切换时会暂存在本页。" />
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/page_margin"
+        android:paddingEnd="@dimen/page_margin"
+        android:paddingTop="@dimen/gap_8"
+        android:paddingBottom="@dimen/gap_4"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/tplChips"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/chipRules"
+                style="@style/QqMiniTag"
+                android:paddingStart="@dimen/gap_12"
+                android:paddingEnd="@dimen/gap_12"
+                android:paddingTop="@dimen/gap_8"
+                android:paddingBottom="@dimen/gap_8"
+                android:text="解析规则" />
+
+            <TextView
+                android:id="@+id/chipCoach"
+                style="@style/QqMiniTag"
+                android:layout_marginStart="@dimen/gap_8"
+                android:paddingStart="@dimen/gap_12"
+                android:paddingEnd="@dimen/gap_12"
+                android:paddingTop="@dimen/gap_8"
+                android:paddingBottom="@dimen/gap_8"
+                android:text="教练提示词" />
+
+            <TextView
+                android:id="@+id/chipInterviewer"
+                style="@style/QqMiniTag"
+                android:layout_marginStart="@dimen/gap_8"
+                android:paddingStart="@dimen/gap_12"
+                android:paddingEnd="@dimen/gap_12"
+                android:paddingTop="@dimen/gap_8"
+                android:paddingBottom="@dimen/gap_8"
+                android:text="面试官提示词" />
+
+            <TextView
+                android:id="@+id/chipBuddy"
+                style="@style/QqMiniTag"
+                android:layout_marginStart="@dimen/gap_8"
+                android:paddingStart="@dimen/gap_12"
+                android:paddingEnd="@dimen/gap_12"
+                android:paddingTop="@dimen/gap_8"
+                android:paddingBottom="@dimen/gap_8"
+                android:text="搭子提示词" />
+
+            <TextView
+                android:id="@+id/chipJdOcr"
+                style="@style/QqMiniTag"
+                android:layout_marginStart="@dimen/gap_8"
+                android:paddingStart="@dimen/gap_12"
+                android:paddingEnd="@dimen/gap_12"
+                android:paddingTop="@dimen/gap_8"
+                android:paddingBottom="@dimen/gap_8"
+                android:text="JD 结构化" />
+
+            <TextView
+                android:id="@+id/chipResume"
+                style="@style/QqMiniTag"
+                android:layout_marginStart="@dimen/gap_8"
+                android:paddingStart="@dimen/gap_12"
+                android:paddingEnd="@dimen/gap_12"
+                android:paddingTop="@dimen/gap_8"
+                android:paddingBottom="@dimen/gap_8"
+                android:text="简历改写" />
+
+            <TextView
+                android:id="@+id/chipReview"
+                style="@style/QqMiniTag"
+                android:layout_marginStart="@dimen/gap_8"
+                android:paddingStart="@dimen/gap_12"
+                android:paddingEnd="@dimen/gap_12"
+                android:paddingTop="@dimen/gap_8"
+                android:paddingBottom="@dimen/gap_8"
+                android:text="面试复盘" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <TextView
+        android:id="@+id/tplHint"
+        style="@style/QqMuted"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/page_margin"
+        android:layout_marginEnd="@dimen/page_margin"
+        android:textSize="11sp"
+        android:text="词表一行一个；正则写坏会当场拦下，不会存进去。" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginStart="@dimen/page_margin"
+        android:layout_marginEnd="@dimen/page_margin"
+        android:layout_marginTop="@dimen/gap_8">
+
+        <ScrollView
+            android:id="@+id/ruleFormScroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_card"
+            android:fillViewport="true"
+            android:scrollbars="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/gap_12">
+
+                <TextView
+                    style="@style/QqSectionTitle"
+                    android:text="词表（一行一个）" />
+
+                <TextView style="@style/QqFieldLabel" android:text="城市" />
+                <EditText
+                    android:id="@+id/ruleCities"
+                    style="@style/QqInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top|start"
+                    android:inputType="textMultiLine|textNoSuggestions"
+                    android:minLines="3"
+                    android:textSize="12sp" />
+
+                <TextView style="@style/QqFieldLabel" android:text="技能词（大小写不敏感）" />
+                <EditText
+                    android:id="@+id/ruleSkills"
+                    style="@style/QqInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top|start"
+                    android:inputType="textMultiLine|textNoSuggestions"
+                    android:minLines="3"
+                    android:textSize="12sp" />
+
+                <TextView style="@style/QqFieldLabel" android:text="职责关键词" />
+                <EditText
+                    android:id="@+id/ruleDuty"
+                    style="@style/QqInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top|start"
+                    android:inputType="textMultiLine|textNoSuggestions"
+                    android:minLines="2"
+                    android:textSize="12sp" />
+
+                <TextView style="@style/QqFieldLabel" android:text="要求关键词" />
+                <EditText
+                    android:id="@+id/ruleRequire"
+                    style="@style/QqInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top|start"
+                    android:inputType="textMultiLine|textNoSuggestions"
+                    android:minLines="2"
+                    android:textSize="12sp" />
+
+                <TextView
+                    style="@style/QqSectionTitle"
+                    android:layout_marginTop="@dimen/gap_16"
+                    android:text="正则（一般不用动，写坏会被拦下）" />
+
+                <TextView style="@style/QqFieldLabel" android:text="薪资范围" />
+                <EditText
+                    android:id="@+id/ruleSalary"
+                    style="@style/QqInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textNoSuggestions"
+                    android:textSize="11sp" />
+
+                <TextView style="@style/QqFieldLabel" android:text="薪资月数（13 薪）" />
+                <EditText
+                    android:id="@+id/ruleMonths"
+                    style="@style/QqInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textNoSuggestions"
+                    android:textSize="11sp" />
+
+                <TextView style="@style/QqFieldLabel" android:text="经验要求" />
+                <EditText
+                    android:id="@+id/ruleExperience"
+                    style="@style/QqInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textNoSuggestions"
+                    android:textSize="11sp" />
+
+                <TextView style="@style/QqFieldLabel" android:text="学历要求" />
+                <EditText
+                    android:id="@+id/ruleEducation"
+                    style="@style/QqInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textNoSuggestions"
+                    android:textSize="11sp" />
+
+                <TextView style="@style/QqFieldLabel" android:text="区县" />
+                <EditText
+                    android:id="@+id/ruleDistrict"
+                    style="@style/QqInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textNoSuggestions"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </ScrollView>
+
+        <EditText
+            android:id="@+id/tplEditor"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_card"
+            android:gravity="top|start"
+            android:hint="在此编辑模板…"
+            android:inputType="textMultiLine|textNoSuggestions"
+            android:padding="@dimen/gap_12"
+            android:scrollbars="vertical"
+            android:textColor="@color/qq_text"
+            android:textSize="12sp"
+            android:typeface="monospace"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/statusBanner"
+        style="@style/QqInfoBanner.Success"
+        android:layout_marginStart="@dimen/page_margin"
+        android:layout_marginEnd="@dimen/page_margin"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/page_margin"
+        android:paddingEnd="@dimen/page_margin"
+        android:paddingTop="@dimen/gap_10"
+        android:paddingBottom="@dimen/gap_10">
+
+        <Button
+            android:id="@+id/btnResetTemplate"
+            style="@style/QqChipButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="恢复默认" />
+
+        <Button
+            android:id="@+id/btnCheckTemplate"
+            style="@style/QqChipButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/gap_8"
+            android:text="校验" />
+
+        <Button
+            android:id="@+id/btnExportTemplates"
+            style="@style/QqChipButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/gap_8"
+            android:maxLines="1"
+            android:paddingStart="@dimen/gap_4"
+            android:paddingEnd="@dimen/gap_4"
+            android:text="导出JSON" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 今日动作的一行：序号 + 岗位名 + 下一步动作 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingTop="@dimen/gap_4"
+    android:paddingBottom="@dimen/gap_4">
+
+    <TextView
+        android:id="@+id/todoIndex"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:gravity="center"
+        android:background="@drawable/bg_tag_pill"
+        android:textColor="?attr/mcAccentDeep"
+        android:textSize="12sp"
+        android:text="1" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="@dimen/gap_10"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/todoTitle"
+            style="@style/QqBody"
+            android:layout_width="match_parent"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <TextView
+            android:id="@+id/todoAction"
+            style="@style/QqMuted"
+            android:layout_width="match_parent"
+            android:maxLines="1"
+            android:ellipsize="end" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 本地备份：导出 / 导入 JSON。备份不含 API Key，导入后需重配服务。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/mcPageBg">
+
+    <LinearLayout
+        android:id="@+id/headBar"
+        style="@style/QqHeadBar">
+        <ImageButton
+            android:id="@+id/btnBack"
+            style="@style/QqHeadIconButton"
+            android:contentDescription="返回"
+            android:src="@drawable/ic_back" />
+        <TextView style="@style/QqHeadTitle" android:text="本地备份" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/page_margin"
+        android:paddingTop="@dimen/gap_8"
+        android:paddingEnd="@dimen/page_margin"
+        android:paddingBottom="@dimen/gap_24"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/QqInfoBanner.Warn"
+                android:text="备份是本机防锁死的最后一道保险：导出成 JSON 自己保管。文件不含 API Key，换机后需要重新配置 AI 服务。" />
+
+            <LinearLayout style="@style/QqCard"
+                android:layout_marginTop="@dimen/card_space">
+                <TextView style="@style/QqSectionTitle" android:text="导出" />
+                <TextView
+                    style="@style/QqMuted"
+                    android:layout_width="match_parent"
+                    android:text="包含岗位、投递记录、通勤、评分、简历版本、面试记录、画像与权重。" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnExport"
+                    style="@style/QqWideButton"
+                    android:layout_marginTop="@dimen/gap_12"
+                    android:text="导出 JSON 备份" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/QqCard">
+                <TextView style="@style/QqSectionTitle" android:text="导入" />
+                <TextView
+                    style="@style/QqMuted"
+                    android:layout_width="match_parent"
+                    android:text="导入会覆盖当前本机数据。建议先导出一份再导入。" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnImport"
+                    style="@style/QqWideButton.Secondary"
+                    android:layout_marginTop="@dimen/gap_12"
+                    android:text="选择 JSON 备份导入" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/statusBanner"
+                style="@style/QqInfoBanner"
+                android:layout_marginTop="@dimen/gap_8"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

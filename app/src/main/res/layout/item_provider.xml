@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 已配置的 AI 服务：名称 + 默认标记 + 端点/模型 + 测试/设默认/删除 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/providerCard"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/card_space"
+    android:background="@drawable/bg_card"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/card_padding_h"
+    android:paddingTop="@dimen/card_padding_top"
+    android:paddingEnd="@dimen/card_padding_h"
+    android:paddingBottom="@dimen/card_padding_bottom">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/providerName"
+            style="@style/QqRowTitle"
+            android:layout_width="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/providerDefault"
+            style="@style/QqMiniTag"
+            android:text="默认"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/providerMeta"
+        style="@style/QqMuted"
+        android:layout_width="match_parent"
+        android:layout_marginTop="@dimen/gap_2" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_6"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/btnTest"
+            style="@style/QqLinkText"
+            android:text="测试连接" />
+
+        <TextView
+            android:id="@+id/btnMakeDefault"
+            style="@style/QqLinkText"
+            android:text="设为默认" />
+
+        <TextView
+            android:id="@+id/btnDelete"
+            style="@style/QqLinkText.Danger"
+            android:text="删除" />
+    </LinearLayout>
+</LinearLayout>

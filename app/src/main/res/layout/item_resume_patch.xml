@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 简历改写 diff 的一张卡：勾选框 + 章节/理由 + 引用事实 + 原文/改后 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/patchCard"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_card"
+    android:paddingStart="@dimen/card_padding_h"
+    android:paddingEnd="@dimen/card_padding_h"
+    android:paddingTop="@dimen/card_padding_top"
+    android:paddingBottom="@dimen/card_padding_bottom"
+    android:layout_marginBottom="@dimen/card_space">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+        <CheckBox
+            android:id="@+id/patchCheck"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:buttonTint="?attr/mcAccent" />
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/patchTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="15sp" android:textStyle="bold" android:textColor="@color/qq_text" />
+            <TextView android:id="@+id/patchFacts" style="@style/QqMuted" android:layout_width="match_parent" android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView android:id="@+id/patchBefore" style="@style/QqMuted" android:layout_width="match_parent" android:layout_marginTop="@dimen/gap_6" />
+    <TextView android:id="@+id/patchAfter" style="@style/QqBody" android:layout_width="match_parent" android:layout_marginTop="@dimen/gap_4" android:textColor="?attr/mcAccentDeep" />
+</LinearLayout>

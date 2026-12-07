@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 评分权重：五项各一个数字输入，合计必须为 100；保存后口径升版本。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/mcPageBg">
+
+    <LinearLayout
+        android:id="@+id/headBar"
+        style="@style/QqHeadBar">
+        <ImageButton
+            android:id="@+id/btnBack"
+            style="@style/QqHeadIconButton"
+            android:contentDescription="返回"
+            android:src="@drawable/ic_back" />
+        <TextView style="@style/QqHeadTitle" android:text="评分权重" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/page_margin"
+        android:paddingTop="@dimen/gap_8"
+        android:paddingEnd="@dimen/page_margin"
+        android:paddingBottom="@dimen/gap_24"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/QqInfoBanner"
+                android:text="五项权重合计必须为 100。改权重会升口径版本，旧岗位分数保留原版本可追溯。" />
+
+            <LinearLayout style="@style/QqCard"
+                android:layout_marginTop="@dimen/card_space">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/QqSectionTitle"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:text="权重" />
+
+                    <TextView
+                        android:id="@+id/weightsVersion"
+                        style="@style/QqMiniTag"
+                        android:text="v1" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/QqFieldLine">
+                    <TextView style="@style/QqFieldLabel" android:text="通勤" />
+                    <EditText
+                        android:id="@+id/wCommute"
+                        style="@style/QqInput"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/gap_10"
+                        android:hint="20"
+                        android:inputType="number" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/QqFieldLine">
+                    <TextView style="@style/QqFieldLabel" android:text="薪资" />
+                    <EditText
+                        android:id="@+id/wSalary"
+                        style="@style/QqInput"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/gap_10"
+                        android:hint="25"
+                        android:inputType="number" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/QqFieldLine">
+                    <TextView style="@style/QqFieldLabel" android:text="匹配" />
+                    <EditText
+                        android:id="@+id/wMatch"
+                        style="@style/QqInput"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/gap_10"
+                        android:hint="30"
+                        android:inputType="number" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/QqFieldLine">
+                    <TextView style="@style/QqFieldLabel" android:text="成长" />
+                    <EditText
+                        android:id="@+id/wGrowth"
+                        style="@style/QqInput"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/gap_10"
+                        android:hint="15"
+                        android:inputType="number" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/QqFieldLine">
+                    <TextView style="@style/QqFieldLabel" android:text="风险" />
+                    <EditText
+                        android:id="@+id/wRisk"
+                        style="@style/QqInput"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/gap_10"
+                        android:hint="10"
+                        android:inputType="number" />
+                </LinearLayout>
+
+                <LinearLayout
+                    style="@style/QqFieldLine"
+                    android:layout_marginTop="@dimen/gap_6">
+
+                    <TextView
+                        style="@style/QqFieldLabel"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:text="合计" />
+
+                    <TextView
+                        android:id="@+id/weightsSum"
+                        style="@style/QqRowTitle"
+                        android:layout_width="wrap_content"
+                        android:text="100" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/statusBanner"
+                style="@style/QqInfoBanner.Success"
+                android:layout_marginTop="@dimen/gap_8"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/qq_card"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/page_margin"
+        android:paddingTop="@dimen/gap_10"
+        android:paddingEnd="@dimen/page_margin"
+        android:paddingBottom="@dimen/gap_10">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSaveWeights"
+            style="@style/QqWideButton"
+            android:text="保存权重" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_field"
+    android:paddingStart="@dimen/gap_12"
+    android:paddingTop="@dimen/gap_10"
+    android:paddingEnd="@dimen/gap_12"
+    android:paddingBottom="@dimen/gap_10">
+
+    <TextView
+        android:id="@+id/sectionTitle"
+        style="@style/QqRowTitle"
+        android:text="分区名称" />
+
+    <TextView
+        android:id="@+id/sectionSub"
+        style="@style/QqRowSub"
+        android:layout_marginTop="@dimen/gap_2"
+        android:text="0 条经历 · 点开编辑" />
+</LinearLayout>

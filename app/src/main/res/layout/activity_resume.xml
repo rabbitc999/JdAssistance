@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 主简历：事实源 + diff 确认 + A4 PDF 导出 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/mcPageBg">
+
+    <LinearLayout
+        android:id="@+id/headBar"
+        style="@style/QqHeadBar">
+        <ImageButton android:id="@+id/btnBack" style="@style/QqHeadIconButton" android:contentDescription="返回" android:src="@drawable/ic_back" />
+        <TextView android:id="@+id/titleText" style="@style/QqHeadTitle" android:text="主简历" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/page_margin"
+        android:paddingTop="@dimen/gap_8"
+        android:paddingEnd="@dimen/page_margin"
+        android:paddingBottom="@dimen/gap_24"
+        android:scrollbars="none">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+
+            <TextView style="@style/QqInfoBanner" android:text="主简历是唯一事实源。改写只能重组、压缩、对齐关键词，不能新增公司、项目、数字或证书。" />
+
+            <LinearLayout style="@style/QqCard"
+                android:layout_marginTop="@dimen/card_space">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <TextView style="@style/QqSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:text="简历原文" />
+                    <TextView android:id="@+id/resumeLength" style="@style/QqMuted" android:text="0 字" />
+                </LinearLayout>
+
+                <EditText
+                    android:id="@+id/resumeText"
+                    style="@style/QqInput"
+                    android:layout_marginTop="@dimen/gap_8"
+                    android:gravity="top"
+                    android:hint="在这里维护你的主简历"
+                    android:inputType="textMultiLine"
+                    android:minLines="9"
+                    android:maxLines="20" />
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="@dimen/gap_10" android:baselineAligned="false">
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btnSave" style="@style/QqChipButton" android:text="保存新版本" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btnSuggest" style="@style/QqChipButton" android:layout_marginStart="@dimen/gap_8" android:text="按 JD 生成改写" />
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="@dimen/gap_8" android:baselineAligned="false">
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btnStructure" style="@style/QqChipButton" android:text="简历结构" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btnDraft" style="@style/QqChipButton" android:layout_marginStart="@dimen/gap_8" android:text="全屏编辑 md 主稿" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView android:id="@+id/diffTitle" style="@style/QqSectionTitle" android:text="改写 diff（勾选后才会写入）" android:visibility="gone" />
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/patchList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnApply"
+                style="@style/QqWideButton"
+                android:text="应用选中的改写"
+                android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnExportPdf"
+                style="@style/QqWideButton.Secondary"
+                android:layout_marginTop="@dimen/gap_12"
+                android:text="导出 A4 PDF" />
+
+            <TextView android:id="@+id/statusBanner" style="@style/QqInfoBanner.Success" android:layout_width="match_parent" android:layout_marginTop="@dimen/gap_10" android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

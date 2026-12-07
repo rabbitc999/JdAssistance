@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    首页「求职陪跑」。界面结构全部写在这里，代码只做数据绑定与跳转。
+    顶部标题栏右侧：设置齿轮 + 新增岗位加号；无底部导航。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/mcPageBg">
+
+    <LinearLayout
+        android:id="@+id/headBar"
+        style="@style/QqHeadBar">
+
+        <TextView
+            style="@style/QqHeadTitle"
+            android:text="@string/app_name" />
+
+        <ImageButton
+            android:id="@+id/btnSettings"
+            style="@style/QqHeadIconButton"
+            android:contentDescription="设置"
+            android:src="@drawable/ic_settings" />
+
+        <ImageButton
+            android:id="@+id/btnAdd"
+            style="@style/QqHeadIconButton"
+            android:contentDescription="导入岗位"
+            android:src="@drawable/ic_add" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/page_margin"
+        android:paddingTop="@dimen/gap_8"
+        android:paddingEnd="@dimen/page_margin"
+        android:paddingBottom="@dimen/gap_24"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- 搜索 / 粘贴 JD 入口 -->
+            <LinearLayout
+                android:id="@+id/searchEntry"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/search_height"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="@drawable/bg_search_field"
+                android:clickable="true"
+                android:focusable="true"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_search"
+                    android:tint="?attr/mcAccentDeep"
+                    android:contentDescription="@null" />
+
+                <TextView
+                    style="@style/QqBody"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp"
+                    android:textColor="@color/qq_muted"
+                    android:text="搜索岗位 / 粘贴 JD，或从截图导入"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+            </LinearLayout>
+
+            <!-- 首次使用引导（按需显示） -->
+            <LinearLayout
+                android:id="@+id/onboardingCard"
+                style="@style/QqCard"
+                android:layout_marginTop="@dimen/card_space"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/QqSectionTitle"
+                    android:layout_marginBottom="0dp"
+                    android:text="先把三件事补齐" />
+
+                <TextView
+                    style="@style/QqMuted"
+                    android:layout_width="match_parent"
+                    android:text="城市、住处最近地铁站、通勤上限。补齐后才能用离线线网算通勤。" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnOnboardingSettings"
+                    style="@style/QqWideButton"
+                    android:layout_marginTop="@dimen/gap_10"
+                    android:text="去设置" />
+            </LinearLayout>
+
+            <!-- 今日动作 -->
+            <LinearLayout style="@style/QqCard"
+                android:layout_marginTop="@dimen/card_space">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        style="@style/QqSectionTitle"
+                        android:layout_marginBottom="0dp"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:text="今日动作" />
+
+                    <TextView
+                        android:id="@+id/todoCount"
+                        style="@style/QqMiniTag"
+                        android:text="0 项待办" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/todoEmpty"
+                    style="@style/QqMuted"
+                    android:layout_width="match_parent"
+                    android:layout_marginTop="@dimen/gap_4"
+                    android:text="暂无待办。导入一个 JD，先判断值不值得投。" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/todoList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_4"
+                    android:nestedScrollingEnabled="false"
+                    android:overScrollMode="never" />
+
+                <TextView
+                    android:id="@+id/tokenUsage"
+                    style="@style/QqMuted"
+                    android:layout_width="match_parent"
+                    android:layout_marginTop="@dimen/gap_6"
+                    android:text="近 24 小时 AI 估算用量：0 tokens" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnImportMain"
+                    style="@style/QqWideButton"
+                    android:layout_marginTop="@dimen/gap_10"
+                    android:text="导入一个新岗位" />
+            </LinearLayout>
+
+            <!-- 近 7 天节奏 -->
+            <LinearLayout
+                android:id="@+id/weekCard"
+                style="@style/QqCard">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        style="@style/QqSectionTitle"
+                        android:layout_marginBottom="0dp"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:text="近 7 天节奏" />
+
+                    <TextView
+                        android:id="@+id/weekTotal"
+                        style="@style/QqMiniTag"
+                        android:text="共 0 个岗位" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="@dimen/gap_6"
+                    android:weightSum="5">
+
+                    <LinearLayout style="@style/QqStatTile" android:layout_weight="1">
+                        <TextView android:id="@+id/statImported" style="@style/QqStatValue" android:text="0" />
+                        <TextView style="@style/QqStatLabel" android:text="新增" />
+                    </LinearLayout>
+                    <LinearLayout style="@style/QqStatTile" android:layout_weight="1">
+                        <TextView android:id="@+id/statPrepared" style="@style/QqStatValue" android:text="0" />
+                        <TextView style="@style/QqStatLabel" android:text="准备" />
+                    </LinearLayout>
+                    <LinearLayout style="@style/QqStatTile" android:layout_weight="1">
+                        <TextView android:id="@+id/statApplied" style="@style/QqStatValue" android:text="0" />
+                        <TextView style="@style/QqStatLabel" android:text="投递" />
+                    </LinearLayout>
+                    <LinearLayout style="@style/QqStatTile" android:layout_weight="1">
+                        <TextView android:id="@+id/statInterviews" style="@style/QqStatValue" android:text="0" />
+                        <TextView style="@style/QqStatLabel" android:text="面试" />
+                    </LinearLayout>
+                    <LinearLayout style="@style/QqStatTile" android:layout_weight="1">
+                        <TextView android:id="@+id/statOffers" style="@style/QqStatValue" android:text="0" />
+                        <TextView style="@style/QqStatLabel" android:text="Offer" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                style="@style/QqSectionTitle"
+                android:layout_marginTop="@dimen/gap_4"
+                android:text="投递看板" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/jobList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never" />
+
+            <!-- 空状态 -->
+            <LinearLayout
+                android:id="@+id/emptyState"
+                style="@style/QqCard"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingTop="@dimen/gap_24"
+                android:paddingBottom="@dimen/gap_24"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/QqBody"
+                    android:text="还没有岗位"
+                    android:textStyle="bold"
+                    android:textSize="16sp" />
+
+                <TextView
+                    style="@style/QqMuted"
+                    android:layout_marginTop="@dimen/gap_6"
+                    android:text="下一步：粘贴或截图导入 JD，先判断值不值得投。" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnEmptyImport"
+                    style="@style/QqWideButton"
+                    android:layout_marginTop="@dimen/gap_12"
+                    android:text="导入 JD" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

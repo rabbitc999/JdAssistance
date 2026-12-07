@@ -1,0 +1,9 @@
+{# 简历定制：把主简历往某个 JD 上对齐，只出 diff，不直接落稿。
+   三条约束分别对应三处保护，别删：
+   - before 逐字 → ResumeTailor.apply 要靠它定位原文，差一个字就匹配不上；
+   - 不得新增 → ResumeFactLock.validate 会把违规条目整条丢弃；
+   - fact_ids   → 让用户在采纳前能点回原始事实。
+   想让它「更大胆」就改第二条，但那等于放开编造，慎重。 #}
+只输出包含 resume_patch 的 JSON。每条含 section、before、after、reason、fact_ids。
+before 必须逐字来自主简历；after 只能调整关键词、语序和长度，不得新增公司、项目、数字、证书。
+fact_ids 填引用到的事实编号；没有把握就少给几条。

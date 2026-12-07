@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 模拟面试：一问一答 + 复盘。底部固定回答栏（有题目时显示）。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/mcPageBg">
+
+    <LinearLayout
+        android:id="@+id/headBar"
+        style="@style/QqHeadBar">
+        <ImageButton android:id="@+id/btnBack" style="@style/QqHeadIconButton" android:contentDescription="返回" android:src="@drawable/ic_back" />
+        <TextView style="@style/QqHeadTitle" android:text="模拟面试" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/page_margin"
+        android:paddingTop="@dimen/gap_8"
+        android:paddingEnd="@dimen/page_margin"
+        android:paddingBottom="@dimen/gap_8"
+        android:scrollbars="none">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+
+            <TextView style="@style/QqInfoBanner" android:text="一次只问一个问题。面试官模式使用独立预算的上下文，不挤占教练对话。" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnStart"
+                style="@style/QqWideButton"
+                android:layout_marginTop="@dimen/gap_12"
+                android:text="开始面试" />
+
+            <LinearLayout
+                android:id="@+id/emptyState"
+                style="@style/QqCard"
+                android:layout_marginTop="@dimen/gap_12"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingTop="@dimen/gap_24"
+                android:paddingBottom="@dimen/gap_24">
+                <TextView style="@style/QqBody" android:text="还没开始" android:textStyle="bold" android:textSize="16sp" />
+                <TextView style="@style/QqMuted" android:layout_marginTop="@dimen/gap_6" android:text="点上面的按钮，面试官会按 JD 问第一个问题。" />
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/turnList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never"
+                android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnFinish"
+                style="@style/QqWideButton.Secondary"
+                android:layout_marginTop="@dimen/gap_6"
+                android:text="结束并复盘"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/reviewCard"
+                style="@style/QqCard"
+                android:visibility="gone">
+                <TextView style="@style/QqSectionTitle" android:text="复盘" />
+                <TextView android:id="@+id/reviewText" style="@style/QqBody" android:layout_width="match_parent" />
+            </LinearLayout>
+
+            <TextView android:id="@+id/sessionInfo" style="@style/QqMuted" android:layout_width="match_parent" android:visibility="gone" />
+            <TextView android:id="@+id/errorBanner" style="@style/QqInfoBanner.Danger" android:layout_width="match_parent" android:layout_marginTop="@dimen/gap_8" android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/answerBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@color/qq_card"
+        android:paddingStart="@dimen/page_margin"
+        android:paddingEnd="@dimen/page_margin"
+        android:paddingTop="@dimen/gap_10"
+        android:paddingBottom="@dimen/gap_10"
+        android:visibility="gone">
+
+        <EditText android:id="@+id/answerInput" style="@style/QqInput" android:layout_width="0dp" android:layout_weight="1" android:hint="我的回答" android:maxLines="2" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnSubmit" style="@style/QqSendButton" android:layout_marginStart="@dimen/gap_8" android:text="提交" />
+    </LinearLayout>
+</LinearLayout>

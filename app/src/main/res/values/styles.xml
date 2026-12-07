@@ -1,0 +1,555 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    MetroAndroid 同源共享样式（对应其 res/values/styles.xml 的 Qq* 系列）。
+    UI 全部写在 layout XML，代码只做 findViewById / ViewBinding 绑定。
+-->
+<resources>
+
+    <!-- ===== 形状 ===== -->
+    <style name="ShapeAppearance.Metro.Chip" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/chip_radius</item>
+    </style>
+    <style name="ShapeAppearance.Metro.Button" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/wide_button_radius</item>
+    </style>
+    <!-- 头像：圆角矩形（AI 形象 / 用户头像统一走这个形状） -->
+    <!-- 头像统一圆形：cornerSize 用百分比，任意尺寸都是正圆 -->
+    <style name="ShapeAppearance.Metro.Avatar" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+    <style name="ShapeAppearance.Metro.Avatar.Small" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- 聊天记录里的图片缩略图：小圆角矩形，不是圆头像 -->
+    <style name="ShapeAppearance.Metro.Thumb" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">10dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Metro.Empty" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">0dp</item>
+    </style>
+    <style name="Widget.Metro.BottomNavIndicator" parent="">
+        <item name="android:color">@android:color/transparent</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Metro.Empty</item>
+    </style>
+
+    <!-- ===== 标题栏 ===== -->
+    <style name="QqHeadBar">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/head_min_height</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:background">@drawable/bg_head_bar</item>
+        <item name="android:paddingStart">@dimen/head_padding_h</item>
+        <item name="android:paddingEnd">@dimen/head_padding_h</item>
+        <item name="android:paddingTop">@dimen/head_padding_top</item>
+        <item name="android:paddingBottom">@dimen/head_padding_bottom</item>
+    </style>
+
+    <style name="QqHeadTitle">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textSize">@dimen/head_title_size</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/qq_text</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="QqHeadIconButton">
+        <item name="android:layout_width">@dimen/head_icon_size</item>
+        <item name="android:layout_height">@dimen/head_icon_size</item>
+        <item name="android:background">@drawable/bg_icon_ripple</item>
+        <item name="android:scaleType">centerInside</item>
+        <item name="android:padding">9dp</item>
+        <item name="android:tint">?attr/mcAccentDeep</item>
+        <item name="android:contentDescription">@null</item>
+    </style>
+
+    <!-- ===== 卡片 ===== -->
+    <style name="QqCard">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/bg_card</item>
+        <item name="android:paddingStart">@dimen/card_padding_h</item>
+        <item name="android:paddingEnd">@dimen/card_padding_h</item>
+        <item name="android:paddingTop">@dimen/card_padding_top</item>
+        <item name="android:paddingBottom">@dimen/card_padding_bottom</item>
+        <!-- 卡片间距统一由样式负责，子元素不要再写 layout_marginTop，
+             否则会变成「marginTop + marginBottom」，间距翻倍（见 AGENTS.md §3）。 -->
+        <item name="android:layout_marginBottom">@dimen/card_space</item>
+    </style>
+
+    <!--
+      卡片内部的次级块：白卡片里不能再叠白卡片（会看不出边界），
+      所以用浅灰底 + 10dp 圆角，靠颜色而不是描边区分层级。
+    -->
+    <style name="QqInnerCard">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/bg_field</item>
+        <item name="android:paddingStart">@dimen/gap_12</item>
+        <item name="android:paddingEnd">@dimen/gap_12</item>
+        <item name="android:paddingTop">@dimen/gap_10</item>
+        <item name="android:paddingBottom">@dimen/gap_10</item>
+        <item name="android:layout_marginTop">@dimen/gap_6</item>
+    </style>
+
+    <!-- ===== 文字 ===== -->
+    <style name="QqSectionTitle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">@dimen/section_title_size</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/qq_text</item>
+        <item name="android:layout_marginBottom">@dimen/section_title_gap</item>
+    </style>
+
+    <style name="QqBody">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/qq_text</item>
+    </style>
+
+    <style name="QqMuted">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/qq_muted</item>
+    </style>
+
+    <!-- ===== 按钮 ===== -->
+    <!-- 整宽主按钮：44dp 高、12dp 圆角、主蓝 -->
+    <style name="QqWideButton" parent="Widget.Material3.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/wide_button_height</item>
+        <item name="backgroundTint">?attr/mcAccent</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="cornerRadius">@dimen/wide_button_radius</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <!-- 次按钮：软蓝 -->
+    <style name="QqWideButton.Secondary" parent="QqWideButton">
+        <item name="backgroundTint">?attr/mcAccentSoft</item>
+        <item name="android:textColor">?attr/mcAccentDeep</item>
+    </style>
+
+    <!-- 危险按钮 -->
+    <style name="QqWideButton.Danger" parent="QqWideButton">
+        <item name="backgroundTint">@color/qq_danger</item>
+    </style>
+
+    <!-- 芯片按钮：40dp 高、10dp 圆角 -->
+    <style name="QqChipButton" parent="Widget.Material3.Button">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">@dimen/chip_button_height</item>
+        <item name="android:layout_weight">1</item>
+        <item name="backgroundTint">?attr/mcAccentSoft</item>
+        <item name="android:textColor">?attr/mcAccentDeep</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="cornerRadius">@dimen/chip_radius</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+    </style>
+
+    <style name="QqChipButton.Primary" parent="QqChipButton">
+        <item name="backgroundTint">?attr/mcAccent</item>
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <!-- ===== 设置页：一行一张卡（左侧彩色图标块 + 标题 + 副标题 + 箭头） ===== -->
+    <style name="QqSettingsRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:background">@drawable/bg_card</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:paddingStart">@dimen/card_padding_h</item>
+        <item name="android:paddingEnd">@dimen/card_padding_h</item>
+        <item name="android:paddingTop">@dimen/gap_12</item>
+        <item name="android:paddingBottom">@dimen/gap_12</item>
+        <item name="android:layout_marginBottom">@dimen/card_space</item>
+    </style>
+
+    <style name="QqRowIcon">
+        <item name="android:layout_width">36dp</item>
+        <item name="android:layout_height">36dp</item>
+        <item name="android:background">@drawable/bg_row_icon</item>
+        <item name="android:padding">8dp</item>
+        <item name="android:scaleType">centerInside</item>
+        <item name="android:tint">?attr/mcAccentDeep</item>
+        <item name="android:contentDescription">@null</item>
+    </style>
+
+    <style name="QqRowTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/qq_text</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="QqRowSub">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/qq_muted</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="QqRowChevron">
+        <item name="android:layout_width">16dp</item>
+        <item name="android:layout_height">16dp</item>
+        <item name="android:layout_marginStart">@dimen/gap_8</item>
+        <item name="android:src">@drawable/ic_chevron_right</item>
+        <item name="android:tint">@color/qq_muted</item>
+        <item name="android:contentDescription">@null</item>
+    </style>
+
+    <!-- 预设服务商小芯片（横向滚动里用，宽度随文字） -->
+    <style name="QqPresetChip" parent="Widget.Material3.Button">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">36dp</item>
+        <item name="android:layout_marginEnd">@dimen/gap_8</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="backgroundTint">?attr/mcAccentSoft</item>
+        <item name="android:textColor">?attr/mcAccentDeep</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="cornerRadius">@dimen/chip_radius</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+    </style>
+
+    <!-- 聊天页发送按钮：QQ 式小圆角主蓝 -->
+    <style name="QqSendButton" parent="Widget.Material3.Button">
+        <!-- 定宽而不是 wrap_content：停止按钮要跟它同宽（见 QqStopButton） -->
+        <item name="android:layout_width">@dimen/send_button_width</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:minWidth">@dimen/send_button_width</item>
+        <item name="backgroundTint">?attr/mcAccent</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">14sp</item>
+        <item name="cornerRadius">10dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <!-- 定宽 66dp 装两个字，M3 默认的左右各 16dp 内边距会把「发送」挤成两行，
+             这里归零、靠居中对齐；停止按钮继承同一份内边距，所以两者字宽也一致。 -->
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <!-- 聊天页「停止」：占的就是发送按钮那一格，宽高与它完全一致，
+         所以按钮出现 / 消失时输入区不会左右跳；底色退成浅主色、文字用危险色，
+         一眼能看出「这一格现在是打断」而不是再发一条。 -->
+    <style name="QqStopButton" parent="QqSendButton">
+        <item name="backgroundTint">?attr/mcAccentSoft</item>
+        <item name="android:textColor">@color/qq_danger</item>
+        <item name="android:text">停止</item>
+    </style>
+
+    <!-- 聊天输入区底部工具图标：五等分、灰底无背景 -->
+    <style name="QqToolIcon">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_icon_ripple</item>
+        <item name="android:scaleType">centerInside</item>
+        <item name="android:padding">8dp</item>
+        <item name="android:tint">@color/qq_muted</item>
+        <item name="android:contentDescription">@null</item>
+    </style>
+
+    <!-- 文字链（列表中「切换 / 删除 / 查看证据」这类操作用 TextView 实现） -->
+    <style name="QqLinkText">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">@dimen/link_text_height</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">@dimen/link_text_padding</item>
+        <item name="android:paddingEnd">@dimen/link_text_padding</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">?attr/mcAccentDeep</item>
+        <item name="android:background">@drawable/bg_icon_ripple</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="QqLinkText.Danger">
+        <item name="android:textColor">@color/qq_danger</item>
+    </style>
+
+    <style name="QqLinkText.Muted">
+        <item name="android:textColor">@color/qq_muted</item>
+    </style>
+
+
+    <!-- ===== 底栏文字 ===== -->
+    <style name="QqNavLabel" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <style name="QqNavLabel.Active" parent="QqNavLabel">
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- 表单分组标题 -->
+    <style name="QqFormLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/gap_12</item>
+        <item name="android:layout_marginBottom">@dimen/gap_6</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/qq_text</item>
+    </style>
+
+    <!-- 整屏表单里的区块标题：与上一块拉开 18dp -->
+    <style name="QqFormLabel.Section">
+        <item name="android:layout_marginTop">@dimen/gap_18</item>
+        <item name="android:layout_marginBottom">@dimen/gap_8</item>
+    </style>
+
+    <!-- ===== 标签 Chip（10dp 圆角、field 底、选中软蓝） ===== -->
+    <style name="QqChip" parent="Widget.Material3.Chip.Filter">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Metro.Chip</item>
+        <item name="chipBackgroundColor">@color/selector_chip_bg</item>
+        <item name="android:textColor">@color/selector_chip_text</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="chipMinHeight">32dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="ensureMinTouchTargetSize">false</item>
+        <item name="chipIconVisible">false</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="android:checkable">true</item>
+    </style>
+
+    <!-- ===== 输入框 ===== -->
+    <style name="QqInput">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">40dp</item>
+        <item name="android:background">@drawable/bg_field</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingTop">9dp</item>
+        <item name="android:paddingBottom">9dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/qq_text</item>
+        <item name="android:textColorHint">@color/qq_muted</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+
+    <!-- ===== 设置页 / 通用行 ===== -->
+    <style name="QqRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/list_row_min_height</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+
+    <!--
+        设置页行间分割线：1dp 细线，左侧让出图标宽度（20dp 图标 + 10dp 间距），
+        和 QQ 聊天设置页一样从标题文字处开始，不顶到卡片边缘。
+    -->
+    <style name="QqRowDivider">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:layout_marginStart">30dp</item>
+        <item name="android:background">@color/qq_line</item>
+    </style>
+
+    <!-- ===== 小标签 ===== -->
+    <style name="QqMiniTag">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_tag_pill</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:paddingTop">3dp</item>
+        <item name="android:paddingBottom">3dp</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">?attr/mcAccentDeep</item>
+    </style>
+
+    <!-- ===== 滑块：主蓝激活轨道 / 浅灰未激活 / 软蓝光晕（去掉 M3 默认的粉紫） ===== -->
+    <!--
+        滑块：细轨道 + 蓝色已选段。
+        隐藏 thumb / 光晕 / 刻度点 / 末端圆点；未选中的轨道保留一条浅灰细线作为「背景」，
+        这样既能看到整段范围，又不会像粗白条那样抢视线。
+    -->
+    <style name="QqSlider">
+        <item name="trackColorActive">?attr/mcAccent</item>
+        <item name="trackColorInactive">@color/qq_line</item>
+        <item name="trackHeight">4dp</item>
+        <item name="thumbColor">?attr/mcAccent</item>
+        <item name="thumbRadius">7dp</item>
+        <item name="thumbWidth">14dp</item>
+        <item name="thumbHeight">14dp</item>
+        <item name="haloRadius">0dp</item>
+        <item name="haloColor">@android:color/transparent</item>
+        <!-- 有 stepSize 时 M3 会画出密集刻度点，看起来像虚线，这里关掉 -->
+        <item name="tickVisible">false</item>
+        <item name="tickColorActive">@android:color/transparent</item>
+        <item name="tickColorInactive">@android:color/transparent</item>
+        <!-- M3 还会在轨道末端画一个停止点，一并去掉 -->
+        <item name="trackStopIndicatorSize">0dp</item>
+        <item name="labelBehavior">gone</item>
+    </style>
+    <!-- 卡片内区块标题（带左侧矢量图标）。
+         和 QqSectionTitle 的区别只有一个：图标由布局用 app:drawableStartCompat 指定，
+         所以宽度必须 match_parent、文字与图标垂直居中。 -->
+    <style name="QqCardTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:drawablePadding">8dp</item>
+        <item name="android:textSize">@dimen/section_title_size</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/qq_text</item>
+        <item name="android:layout_marginBottom">@dimen/gap_10</item>
+    </style>
+
+    <!-- 元信息行：小图标 + 一句说明（「约 2400 字 · 11 节」） -->
+    <style name="QqMetaRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:drawablePadding">8dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/qq_muted</item>
+        <item name="android:layout_marginTop">@dimen/gap_8</item>
+    </style>
+
+    <!-- 两端对齐的字段行：左标签 + 右值（关于页的「GitHub / B站空间」用这个） -->
+    <style name="QqFieldLine">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingTop">@dimen/field_line_padding</item>
+        <item name="android:paddingBottom">@dimen/field_line_padding</item>
+    </style>
+
+    <style name="QqFieldLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/qq_muted</item>
+    </style>
+
+    <style name="QqFieldValue">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/qq_text</item>
+        <item name="android:gravity">end</item>
+    </style>
+
+    <!-- ===== 求职陪跑：统计瓷片 / 提示条 ===== -->
+    <style name="QqStatTile">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/bg_field</item>
+        <item name="android:paddingTop">@dimen/gap_8</item>
+        <item name="android:paddingBottom">@dimen/gap_8</item>
+        <item name="android:layout_marginEnd">@dimen/gap_4</item>
+    </style>
+
+    <style name="QqStatValue">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/mcAccentDeep</item>
+    </style>
+
+    <style name="QqStatLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/qq_muted</item>
+    </style>
+
+    <!-- 提示条：info / warn / danger 三种底色，文字固定灰阶保证可读 -->
+    <style name="QqInfoBanner">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_field</item>
+        <item name="android:paddingStart">@dimen/gap_12</item>
+        <item name="android:paddingEnd">@dimen/gap_12</item>
+        <item name="android:paddingTop">@dimen/gap_10</item>
+        <item name="android:paddingBottom">@dimen/gap_10</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/qq_text</item>
+    </style>
+
+    <style name="QqInfoBanner.Warn">
+        <item name="android:background">@drawable/bg_warn</item>
+    </style>
+
+    <style name="QqInfoBanner.Danger">
+        <item name="android:background">@drawable/bg_error_bubble</item>
+        <item name="android:textColor">@color/qq_danger</item>
+    </style>
+
+    <style name="QqInfoBanner.Success">
+        <item name="android:background">@drawable/bg_tag_pill</item>
+        <item name="android:textColor">@color/qq_success</item>
+    </style>
+
+    <!-- 聊天气泡：AI / 用户两种，代码只填文字 -->
+    <style name="QqBubble">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:maxWidth">280dp</item>
+        <item name="android:paddingStart">@dimen/gap_12</item>
+        <item name="android:paddingEnd">@dimen/gap_12</item>
+        <item name="android:paddingTop">@dimen/gap_8</item>
+        <item name="android:paddingBottom">@dimen/gap_8</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+    </style>
+
+    <style name="QqBubble.Ai">
+        <item name="android:background">@drawable/bg_bubble_ai</item>
+        <item name="android:textColor">?attr/mcBubbleDeep</item>
+    </style>
+
+    <style name="QqBubble.User">
+        <item name="android:background">@drawable/bg_bubble_user</item>
+        <item name="android:textColor">?attr/mcAccentDeep</item>
+    </style>
+
+</resources>
