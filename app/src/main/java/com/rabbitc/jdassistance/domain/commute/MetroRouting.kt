@@ -62,15 +62,47 @@ data class MetroNetwork(
 data class StationHit(val station: String, val distanceMeters: Double = 0.0)
 
 object MetroPlaces {
-    /** 站名直配：优先完整命中，其次文本中最长的站名子串。 */
+    /**
+     * 站名落点：只接受整个文本就是站名（可带「站」/方位/ parentheses 后缀），
+     * 或文本以站名结尾且前面是明确分隔符。绝不在「深圳市南山区」里把「南山」
+     * 当站名——那会把目的地错配成另一条线的站，算出「9 分钟 1 站」这种假结果。
+     */
     fun matchStation(network: MetroNetwork, text: String): StationHit? {
         if (text.isBlank()) return null
-        val clean = text.trim().removeSuffix("站")
+        val clean = text.trim()
+            .replace(Regex("[（(].*?[)）]"), "")
+            .trim()
+            .removeSuffix("站")
+            .trim()
+        if (clean.isBlank()) return null
         if (network.stations.containsKey(clean)) return StationHit(clean)
+
         val hit = network.stations.keys.asSequence()
-            .filter { it.length >= 2 && (text.contains(it) || clean.contains(it)) }
+            .filter { it.length >= 2 && isStationMention(clean, it) }
             .maxByOrNull { it.length } ?: return null
         return StationHit(hit)
+    }
+
+    /**
+     * 站名须作为独立地名出现，允许两种形式：
+     *  - 文本以站名结尾：「南山区后海」「后海站」
+     *  - 站名后跟楼栋/方位后缀：「科技园北栋」（老地址写法）
+     * 拒绝的是「南山区」里的「南山」——站名后紧跟的是行政区通名，不是地名后缀。
+     */
+    private fun isStationMention(text: String, station: String): Boolean {
+        if (text == station) return true
+        val at = text.indexOf(station)
+        if (at < 0) return false
+        val before = if (at == 0) "" else text[at - 1].toString()
+        val after = if (at + station.length >= text.length) "" else text[at + station.length].toString()
+        // 前一个字是行政区/方位连写（「科技园北」中的园），允许；纯「深圳市南山区」整体另判。
+        // 只拦行政区/道路通名；「栋/楼/室」是合法楼栋后缀，交给下面的后缀分支放行。
+        val administrativeTail = after.isNotBlank() && after in "区市省镇街道县路街巷村号"
+        if (administrativeTail) return false
+        // 站名前若是另一个地名的中间字（「南山」在「南山区」内）已被上面拦掉。
+        if (after.isNotBlank()) return after in "站栋幢楼室层东南西北中口地铁"
+        // 站名在末尾：前缀应是行政区/方位/分隔符收尾，或本身是空。
+        return before.isBlank() || before in "区街道镇路号园厦·,/，、/-— 东西南北中新老小地铁口"
     }
 
     /** 有坐标时按最近的站落点；没有坐标时返回 null，交给上层降级。 */

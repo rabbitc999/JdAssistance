@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 简历 PDF 模板：三款内置版式，卡片和样例预览全部写在这里，代码只绑事件。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/mcPageBg">
+
+    <LinearLayout
+        android:id="@+id/headBar"
+        style="@style/QqHeadBar">
+        <ImageButton
+            android:id="@+id/btnBack"
+            style="@style/QqHeadIconButton"
+            android:contentDescription="返回"
+            android:src="@drawable/ic_back" />
+        <TextView style="@style/QqHeadTitle" android:text="简历模板" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/page_margin"
+        android:paddingTop="@dimen/gap_8"
+        android:paddingEnd="@dimen/page_margin"
+        android:paddingBottom="@dimen/gap_24"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/QqInfoBanner"
+                android:text="选中的模板用于「导出 A4 PDF」，只改版式，不改简历内容。导出后在系统 PDF 阅读器里查看效果。" />
+
+            <!-- 经典单栏 -->
+            <LinearLayout
+                android:id="@+id/cardClassic"
+                style="@style/QqCard"
+                android:layout_marginTop="@dimen/card_space"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <TextView style="@style/QqSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:layout_marginBottom="0dp" android:text="经典单栏" />
+                    <TextView android:id="@+id/stateClassic" style="@style/QqMiniTag" android:text="未选用" />
+                </LinearLayout>
+                <TextView style="@style/QqMuted" android:layout_width="match_parent" android:text="居中姓名、章节分隔线，适合传统投递与打印。" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="@dimen/gap_10"
+                    android:background="@color/qq_card"
+                    android:padding="12dp">
+
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="示例姓名" android:textSize="17sp" android:textStyle="bold" android:textColor="@color/qq_text" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="8dp" android:background="@color/qq_line" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="个人优势" android:textSize="12sp" android:textStyle="bold" android:textColor="@color/qq_text" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="4dp" android:background="@color/qq_line" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="· 熟悉 Android / Kotlin 客户端开发" android:textSize="11sp" android:textColor="@color/qq_text" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="· 熟悉 XML 布局与本地数据存储" android:textSize="11sp" android:textColor="@color/qq_text" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnClassic"
+                    style="@style/QqChipButton"
+                    android:layout_marginTop="@dimen/gap_10"
+                    android:text="选用经典单栏" />
+            </LinearLayout>
+
+            <!-- 现代简约 -->
+            <LinearLayout
+                android:id="@+id/cardModern"
+                style="@style/QqCard"
+                android:layout_marginTop="@dimen/card_space"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <TextView style="@style/QqSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:layout_marginBottom="0dp" android:text="现代简约" />
+                    <TextView android:id="@+id/stateModern" style="@style/QqMiniTag" android:text="未选用" />
+                </LinearLayout>
+                <TextView style="@style/QqMuted" android:layout_width="match_parent" android:text="左对齐大标题、无分隔线，留白更多，适合互联网岗位。" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="@dimen/gap_10"
+                    android:background="@color/qq_card"
+                    android:padding="12dp">
+
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="示例姓名" android:textSize="21sp" android:textStyle="bold" android:textColor="@color/qq_text" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="个人优势" android:textSize="13sp" android:textStyle="bold" android:textColor="?attr/mcAccentDeep" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="— 熟悉 Android / Kotlin 客户端开发" android:textSize="11sp" android:textColor="@color/qq_text" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="— 熟悉 XML 布局与本地数据存储" android:textSize="11sp" android:textColor="@color/qq_text" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnModern"
+                    style="@style/QqChipButton"
+                    android:layout_marginTop="@dimen/gap_10"
+                    android:text="选用现代简约" />
+            </LinearLayout>
+
+            <!-- 紧凑一页 -->
+            <LinearLayout
+                android:id="@+id/cardCompact"
+                style="@style/QqCard"
+                android:layout_marginTop="@dimen/card_space"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <TextView style="@style/QqSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:layout_marginBottom="0dp" android:text="紧凑一页" />
+                    <TextView android:id="@+id/stateCompact" style="@style/QqMiniTag" android:text="未选用" />
+                </LinearLayout>
+                <TextView style="@style/QqMuted" android:layout_width="match_parent" android:text="小字号窄边距，尽量压到一页，适合内容较多的简历。" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="@dimen/gap_10"
+                    android:background="@color/qq_card"
+                    android:padding="8dp">
+
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="示例姓名" android:textSize="14sp" android:textStyle="bold" android:textColor="@color/qq_text" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="个人优势" android:textSize="11sp" android:textStyle="bold" android:textColor="@color/qq_text" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="· 熟悉 Android / Kotlin 客户端开发" android:textSize="9sp" android:textColor="@color/qq_text" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="· 熟悉 XML 布局与本地数据存储" android:textSize="9sp" android:textColor="@color/qq_text" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnCompact"
+                    style="@style/QqChipButton"
+                    android:layout_marginTop="@dimen/gap_10"
+                    android:text="选用紧凑一页" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/QqMuted"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/gap_10"
+                android:text="模板配置存在本机，不会随简历备份导出；换手机后需要重新选一次。" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

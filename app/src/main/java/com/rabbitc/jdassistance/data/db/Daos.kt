@@ -5,6 +5,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
+import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -149,6 +150,9 @@ interface InterviewDao {
 
     @Insert
     suspend fun insert(session: InterviewSessionEntity)
+
+    @Update
+    suspend fun update(session: InterviewSessionEntity)
 
     @Query("SELECT * FROM interview_session ORDER BY id")
     suspend fun all(): List<InterviewSessionEntity>

@@ -6,7 +6,9 @@ import androidx.activity.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.rabbitc.jdassistance.data.repo.PdfTemplateStore
 import com.rabbitc.jdassistance.databinding.ActivitySettingsBinding
+import com.rabbitc.jdassistance.domain.resume.PdfTemplates
 import com.rabbitc.jdassistance.domain.score.ScoreWeights
 import com.rabbitc.jdassistance.ui.base.BaseActivity
 import com.rabbitc.jdassistance.ui.base.vmFactory
@@ -29,12 +31,18 @@ class SettingsActivity : BaseActivity() {
         binding.rowProfile.setOnClickListener { open(SettingsProfileActivity::class.java) }
         binding.rowCommute.setOnClickListener { open(SettingsCommuteActivity::class.java) }
         binding.rowPalette.setOnClickListener { open(SettingsPaletteActivity::class.java) }
+        binding.rowPdfTemplate.setOnClickListener { open(SettingsPdfTemplateActivity::class.java) }
         binding.rowAi.setOnClickListener { open(SettingsAiActivity::class.java) }
         binding.rowWeights.setOnClickListener { open(SettingsWeightsActivity::class.java) }
         binding.rowTemplates.setOnClickListener { open(SettingsTemplatesActivity::class.java) }
         binding.rowBackup.setOnClickListener { open(SettingsBackupActivity::class.java) }
 
         observe()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        binding.pdfTemplateSummary.text = "当前：${PdfTemplates.find(PdfTemplateStore.current(this)).label}"
     }
 
     private fun open(clazz: Class<*>) = startActivity(Intent(this, clazz))

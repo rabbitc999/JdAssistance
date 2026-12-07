@@ -60,11 +60,14 @@ def build_edges(root, closed):
                    if isinstance(s, dict) and s.get("name")
                    and s["name"] not in closed_here]
             for a, b in zip(seq, seq[1:]):
-                km = b.get("next")
+                # 原始数据的 next 挂在「本站」上，表示本站→下一站的距离。
+                # 取 b.next 会整体错位一站（应人石→百旺 被记成 4.852km，
+                # 实际 2.913km），必须取 a.next。
+                km = a.get("next")
                 if not isinstance(km, (int, float)) or km <= 0:
                     continue
                 key = (a["name"], b["name"])
-                # 双向都可能存在方向记录；只保留最短的一段。
+                # 双向都可能存在方向记录；同一对站取一致的里程。
                 if key not in edges or km < edges[key]["km"]:
                     edges[key] = {"from": a["name"], "to": b["name"],
                                   "km": round(float(km), 3), "line": name}

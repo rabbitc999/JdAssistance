@@ -113,6 +113,11 @@
             android:screenOrientation="portrait" />
 
         <activity
+            android:name=".ui.settings.SettingsPdfTemplateActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
             android:name=".ui.settings.SettingsAiActivity"
             android:exported="false"
             android:screenOrientation="portrait"

@@ -60,10 +60,11 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal">
-                        <Button android:id="@+id/chipClub" style="@style/QqChipButton" android:text="社团经历" />
-                        <Button android:id="@+id/chipAward" style="@style/QqChipButton" android:layout_marginStart="@dimen/gap_6" android:text="竞赛获奖" />
-                        <Button android:id="@+id/chipCertificate" style="@style/QqChipButton" android:layout_marginStart="@dimen/gap_6" android:text="资格证书" />
-                        <Button android:id="@+id/chipIntern" style="@style/QqChipButton" android:layout_marginStart="@dimen/gap_6" android:text="实习经历" />
+                        <Button android:id="@+id/chipClub" style="@style/QqChipButton" android:layout_width="wrap_content" android:layout_weight="0" android:text="社团经历" />
+                        <Button android:id="@+id/chipVolunteer" style="@style/QqChipButton" android:layout_width="wrap_content" android:layout_weight="0" android:layout_marginStart="@dimen/gap_6" android:text="志愿者经历" />
+                        <Button android:id="@+id/chipAward" style="@style/QqChipButton" android:layout_width="wrap_content" android:layout_weight="0" android:layout_marginStart="@dimen/gap_6" android:text="竞赛获奖" />
+                        <Button android:id="@+id/chipCertificate" style="@style/QqChipButton" android:layout_width="wrap_content" android:layout_weight="0" android:layout_marginStart="@dimen/gap_6" android:text="资格证书" />
+                        <Button android:id="@+id/chipIntern" style="@style/QqChipButton" android:layout_width="wrap_content" android:layout_weight="0" android:layout_marginStart="@dimen/gap_6" android:text="实习经历" />
                     </LinearLayout>
                 </HorizontalScrollView>
             </LinearLayout>
@@ -74,7 +75,7 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
                     <TextView style="@style/QqSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:text="经历条目" />
-                    <Button android:id="@+id/btnAddEntry" style="@style/QqChipButton" android:text="添加" />
+                    <Button android:id="@+id/btnAddEntry" style="@style/QqChipButton" android:layout_width="wrap_content" android:layout_weight="0" android:text="添加" />
                 </LinearLayout>
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/sectionEntryList"

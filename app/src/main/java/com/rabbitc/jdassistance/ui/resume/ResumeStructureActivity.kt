@@ -97,14 +97,17 @@ class ResumeStructureActivity : BaseActivity() {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch { vm.structure.collect { s ->
                     current = s
-                    if (!filled) {
-                        fill(s)
-                        filled = true
-                    }
                     projectAdapter.submit(s.projects)
                     workAdapter.submit(s.work)
                     schoolAdapter.submit(s.school)
                     customAdapter.submit(s.customSections)
+                } }
+                launch { vm.loaded.collect { ready ->
+                    if (ready && !filled) {
+                        current = vm.structure.value
+                        fill(current)
+                        filled = true
+                    }
                 } }
                 launch { vm.status.collect { s ->
                     binding.statusBanner.isVisible = s.isNotBlank()

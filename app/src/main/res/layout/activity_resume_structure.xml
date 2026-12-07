@@ -44,7 +44,7 @@
 
             <TextView
                 style="@style/QqInfoBanner"
-                android:text="这里只放真实经历。改动会升简历版本；从结构生成主稿前，原文不会被替换。" />
+                android:text="这里只放真实经历。改动会自动保存；从结构生成主稿前，原文不会被替换。" />
 
             <LinearLayout style="@style/QqCard" android:layout_marginTop="@dimen/card_space">
                 <TextView style="@style/QqSectionTitle" android:text="基本信息" />
@@ -72,7 +72,7 @@
             <LinearLayout style="@style/QqCard" android:layout_marginTop="@dimen/card_space">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
                     <TextView style="@style/QqSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:text="项目经历" />
-                    <Button android:id="@+id/btnAddProject" style="@style/QqChipButton" android:text="添加" />
+                    <Button android:id="@+id/btnAddProject" style="@style/QqChipButton" android:layout_width="wrap_content" android:layout_weight="0" android:text="添加" />
                 </LinearLayout>
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/projectList"
@@ -85,7 +85,7 @@
             <LinearLayout style="@style/QqCard" android:layout_marginTop="@dimen/card_space">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
                     <TextView style="@style/QqSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:text="工作经历" />
-                    <Button android:id="@+id/btnAddWork" style="@style/QqChipButton" android:text="添加" />
+                    <Button android:id="@+id/btnAddWork" style="@style/QqChipButton" android:layout_width="wrap_content" android:layout_weight="0" android:text="添加" />
                 </LinearLayout>
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/workList"
@@ -98,7 +98,7 @@
             <LinearLayout style="@style/QqCard" android:layout_marginTop="@dimen/card_space">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
                     <TextView style="@style/QqSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:text="教育经历" />
-                    <Button android:id="@+id/btnAddSchool" style="@style/QqChipButton" android:text="添加" />
+                    <Button android:id="@+id/btnAddSchool" style="@style/QqChipButton" android:layout_width="wrap_content" android:layout_weight="0" android:text="添加" />
                 </LinearLayout>
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/schoolList"
@@ -111,7 +111,7 @@
             <LinearLayout style="@style/QqCard" android:layout_marginTop="@dimen/card_space">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
                     <TextView style="@style/QqSectionTitle" android:layout_width="0dp" android:layout_weight="1" android:text="其他经历" />
-                    <Button android:id="@+id/btnAddOtherSection" style="@style/QqChipButton" android:text="添加分区" />
+                    <Button android:id="@+id/btnAddOtherSection" style="@style/QqChipButton" android:layout_width="wrap_content" android:layout_weight="0" android:text="添加分区" />
                 </LinearLayout>
                 <TextView
                     style="@style/QqRowSub"

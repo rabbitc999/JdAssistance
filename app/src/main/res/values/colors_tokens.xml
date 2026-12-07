@@ -23,6 +23,9 @@
     <color name="qq_ripple">#1F12B7F5</color>
     <!-- 输入框 / 瓷片底 -->
     <color name="qq_field">#F1F2F4</color>
+    <!-- AI 气泡：固定中性灰，不随配色主题变化，和用户侧彩色气泡形成区分 -->
+    <color name="qq_bubble_ai">#EEF0F3</color>
+    <color name="qq_bubble_ai_text">#3A3F47</color>
     <!-- 头像裁剪台底色：固定深色衬出裁剪框，和危险色一样不参与配色切换 -->
     <color name="qq_crop_stage">#1C1C1E</color>
     <!-- 危险 / 警告 -->
@@ -33,6 +36,7 @@
     <!-- 成功（记忆已确认等场景） -->
     <color name="qq_success">#2E7D32</color>
     <color name="qq_success_bg">#E8F5E9</color>
+    <!-- 白色卡片 -->
     <!-- 白色卡片 -->
     <color name="qq_card">#FFFFFF</color>
     <color name="white">#FFFFFF</color>

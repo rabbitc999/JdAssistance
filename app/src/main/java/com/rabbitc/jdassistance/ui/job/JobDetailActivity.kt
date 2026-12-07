@@ -93,6 +93,11 @@ class JobDetailActivity : BaseActivity() {
         observe()
     }
 
+    override fun onResume() {
+        super.onResume()
+        vm.reloadStage()
+    }
+
     private fun observe() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -119,6 +124,12 @@ class JobDetailActivity : BaseActivity() {
                         val risks = vm.risks(score.risksJson)
                         binding.scoreRisks.isVisible = risks.isNotEmpty()
                         binding.scoreRisks.text = "风险：" + risks.joinToString("；")
+                    }
+                } }
+                launch { vm.profile.collect { p ->
+                    val home = p?.homeStation?.takeIf { it.isNotBlank() } ?: p?.homeAddress.orEmpty()
+                    if (home.isNotBlank() && binding.commuteOrigin.text.isNullOrBlank()) {
+                        binding.commuteOrigin.setText(home)
                     }
                 } }
                 launch { vm.commute.collect { c ->
@@ -242,11 +253,10 @@ private class ChatAdapter : RecyclerView.Adapter<ChatAdapter.VH>() {
             if (item.user) R.drawable.bg_bubble_user else R.drawable.bg_bubble_ai,
         )
         holder.binding.bubbleText.setTextColor(
-            if (item.user) {
-                androidx.core.content.ContextCompat.getColor(context, R.color.white)
-            } else {
-                ThemeStyle.color(context, R.attr.mcBubbleDeep)
-            },
+            androidx.core.content.ContextCompat.getColor(
+                context,
+                if (item.user) R.color.white else R.color.qq_bubble_ai_text,
+            ),
         )
     }
 

@@ -48,6 +48,7 @@
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/turnList"
+                android:layout_marginTop="@dimen/gap_12"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:nestedScrollingEnabled="false"
@@ -62,6 +63,7 @@
                 android:visibility="gone" />
 
             <LinearLayout
+                android:layout_marginTop="@dimen/gap_12"
                 android:id="@+id/reviewCard"
                 style="@style/QqCard"
                 android:visibility="gone">
@@ -69,7 +71,8 @@
                 <TextView android:id="@+id/reviewText" style="@style/QqBody" android:layout_width="match_parent" />
             </LinearLayout>
 
-            <TextView android:id="@+id/sessionInfo" style="@style/QqMuted" android:layout_width="match_parent" android:visibility="gone" />
+            <TextView android:id="@+id/sessionInfo"
+                android:layout_marginTop="@dimen/gap_8" style="@style/QqMuted" android:layout_width="match_parent" android:visibility="gone" />
             <TextView android:id="@+id/errorBanner" style="@style/QqInfoBanner.Danger" android:layout_width="match_parent" android:layout_marginTop="@dimen/gap_8" android:visibility="gone" />
         </LinearLayout>
     </ScrollView>

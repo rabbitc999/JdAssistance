@@ -113,6 +113,32 @@
                 <ImageView style="@style/QqRowChevron" />
             </LinearLayout>
 
+            <!-- 简历 PDF 模板 -->
+            <LinearLayout
+                android:id="@+id/rowPdfTemplate"
+                style="@style/QqSettingsRow">
+
+                <ImageView
+                    style="@style/QqRowIcon"
+                    android:src="@drawable/ic_resume" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="@dimen/gap_12"
+                    android:orientation="vertical">
+
+                    <TextView style="@style/QqRowTitle" android:text="简历模板" />
+                    <TextView
+                        android:id="@+id/pdfTemplateSummary"
+                        style="@style/QqRowSub"
+                        android:text="经典单栏 / 现代简约 / 紧凑一页" />
+                </LinearLayout>
+
+                <ImageView style="@style/QqRowChevron" />
+            </LinearLayout>
+
             <!-- AI 服务 -->
             <LinearLayout
                 android:id="@+id/rowAi"

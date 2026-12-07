@@ -88,7 +88,7 @@ class ResumeEntryEditActivity : BaseActivity() {
         lifecycleScope.launch {
             runCatching { repo.saveResumeStructure(updated) }
                 .onSuccess {
-                    Toast.makeText(this@ResumeEntryEditActivity, "已保存（简历 v${it.version}）", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@ResumeEntryEditActivity, "已保存", Toast.LENGTH_SHORT).show()
                     finish()
                 }
                 .onFailure {

@@ -7,7 +7,9 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import com.rabbitc.jdassistance.data.db.MasterResumeEntity
 import com.rabbitc.jdassistance.data.repo.AppRepository
+import com.rabbitc.jdassistance.data.repo.PdfTemplateStore
 import com.rabbitc.jdassistance.databinding.ActivityResumeDraftBinding
+import com.rabbitc.jdassistance.domain.resume.PdfTemplates
 import com.rabbitc.jdassistance.domain.resume.ResumeRenderer
 import com.rabbitc.jdassistance.domain.resume.ResumeStructure
 import com.rabbitc.jdassistance.ui.base.BaseActivity
@@ -16,11 +18,10 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** md 主稿全屏编辑：从结构生成底稿、保存新版本、导出 A4 PDF。 */
+/** md 主稿全屏编辑：从结构生成底稿、保存主稿、导出 A4 PDF。 */
 class ResumeDraftActivity : BaseActivity() {
     private lateinit var binding: ActivityResumeDraftBinding
     private val repo by lazy { AppRepository.get(application) }
-    private var version = 1
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,8 +35,6 @@ class ResumeDraftActivity : BaseActivity() {
 
         lifecycleScope.launch {
             val current = repo.resume.first() ?: MasterResumeEntity()
-            version = current.version
-            binding.draftTitle.text = "md 主稿 v${current.version}"
             binding.draftText.setText(current.rawText)
         }
     }
@@ -48,11 +47,7 @@ class ResumeDraftActivity : BaseActivity() {
     private fun save() {
         lifecycleScope.launch {
             runCatching { repo.saveResume(binding.draftText.text?.toString().orEmpty()) }
-                .onSuccess {
-                    version = it.version
-                    binding.draftTitle.text = "md 主稿 v${it.version}"
-                    status("已保存为新版本 v${it.version}")
-                }
+                .onSuccess { status("主稿已保存") }
                 .onFailure { status(it.message ?: "保存失败") }
         }
     }
@@ -79,7 +74,10 @@ class ResumeDraftActivity : BaseActivity() {
             }
             runCatching {
                 withContext(Dispatchers.IO) {
-                    ResumePdfExporter.export(this@ResumeDraftActivity, text, version)
+                    ResumePdfExporter.export(
+                        this@ResumeDraftActivity, text,
+                        PdfTemplates.find(PdfTemplateStore.current(this@ResumeDraftActivity)),
+                    )
                 }
             }.onSuccess { result ->
                 val uri = FileProvider.getUriForFile(

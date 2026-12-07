@@ -19,7 +19,7 @@
 
     <TextView android:id="@+id/turnHint" style="@style/QqInfoBanner" android:layout_width="match_parent" android:layout_marginTop="@dimen/gap_6" android:visibility="gone" />
 
-    <LinearLayout android:id="@+id/answerRow" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="end" android:visibility="gone">
+    <LinearLayout android:id="@+id/answerRow" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="end" android:visibility="gone" android:layout_marginTop="@dimen/gap_6">
         <TextView android:id="@+id/answerText" style="@style/QqBubble.User" android:text="" />
     </LinearLayout>
 </LinearLayout>

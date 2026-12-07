@@ -12,8 +12,10 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.rabbitc.jdassistance.data.repo.PdfTemplateStore
 import com.rabbitc.jdassistance.databinding.ActivityResumeBinding
 import com.rabbitc.jdassistance.databinding.ItemResumePatchBinding
+import com.rabbitc.jdassistance.domain.resume.PdfTemplates
 import com.rabbitc.jdassistance.domain.resume.ResumePatch
 import com.rabbitc.jdassistance.ui.base.BaseActivity
 import com.rabbitc.jdassistance.ui.base.vmFactory
@@ -29,7 +31,7 @@ class ResumeActivity : BaseActivity() {
         PatchAdapter(selected = { vm.selected.value }, onToggle = { index -> vm.toggle(index) })
     }
 
-    /** collect 时缓存最新版本，导出 PDF 不依赖 Flow 的同步读值。 */
+    /** collect 时缓存主稿，导出 PDF 不依赖 Flow 的同步读值。 */
     private var currentResume: com.rabbitc.jdassistance.data.db.MasterResumeEntity? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -54,7 +56,9 @@ class ResumeActivity : BaseActivity() {
     private fun exportPdf() {
         val current = currentResume ?: return
         runCatching {
-            val result = ResumePdfExporter.export(this, current.rawText, current.version)
+            val result = ResumePdfExporter.export(
+                this, current.rawText, PdfTemplates.find(PdfTemplateStore.current(this)),
+            )
             val uri = FileProvider.getUriForFile(this, "${packageName}.fileprovider", result.file)
             startActivity(Intent(Intent.ACTION_VIEW).apply {
                 setDataAndType(uri, "application/pdf")
@@ -68,12 +72,10 @@ class ResumeActivity : BaseActivity() {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch { vm.resume.collect { r ->
                     currentResume = r
-                    binding.titleText.text = "主简历 v${r?.version ?: 0}"
                     if (r != null && binding.resumeText.text.isNullOrBlank()) {
                         binding.resumeText.setText(r.rawText)
                     }
                     binding.resumeLength.text = "${binding.resumeText.text?.length ?: 0} 字"
-                    binding.btnExportPdf.text = "导出 A4 PDF（v${r?.version ?: 0}）"
                     binding.btnExportPdf.isEnabled = r != null
                 } }
                 launch { vm.patches.collect { patches ->

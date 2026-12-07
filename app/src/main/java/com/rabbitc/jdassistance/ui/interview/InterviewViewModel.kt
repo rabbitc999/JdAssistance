@@ -9,9 +9,11 @@ import com.rabbitc.jdassistance.data.db.InterviewSessionEntity
 import com.rabbitc.jdassistance.data.repo.AppRepository
 import com.rabbitc.jdassistance.domain.interview.InterviewStore
 import com.rabbitc.jdassistance.domain.interview.InterviewTurn
+import com.rabbitc.jdassistance.domain.pipeline.PipelineEvent
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -29,6 +31,38 @@ class InterviewViewModel(app: Application, val jobId: Long) : AndroidViewModel(a
     val error: StateFlow<String?> = _error
 
     private val sessionKey = "job:$jobId:interviewer"
+    /** 当前这一场的数据库 id：0 表示还没落库，退出页面后靠它恢复题目。 */
+    private var sessionId = 0L
+
+    init {
+        viewModelScope.launch {
+            // 退出再进来要接着上一场：Room 是唯一事实源，不信任 UI 缓存。
+            val last = repo.interviews(jobId).first().firstOrNull() ?: return@launch
+            val saved = InterviewStore.decode(last.questionsJson)
+            if (saved.isNotEmpty()) {
+                _turns.value = saved
+                _review.value = last.review
+                sessionId = last.id
+            }
+        }
+    }
+
+    private suspend fun persist(review: String = _review.value) {
+        val turns = _turns.value
+        if (turns.isEmpty()) return
+        val entity = InterviewSessionEntity(
+            id = sessionId,
+            jobId = jobId,
+            questionsJson = InterviewStore.encode(turns),
+            review = review,
+        )
+        if (sessionId == 0L) {
+            repo.saveInterview(entity)
+            sessionId = repo.interviews(jobId).first().firstOrNull()?.id ?: 0L
+        } else {
+            repo.updateInterview(entity.copy(id = sessionId))
+        }
+    }
 
     fun start() {
         viewModelScope.launch {
@@ -40,13 +74,24 @@ class InterviewViewModel(app: Application, val jobId: Long) : AndroidViewModel(a
                 onSuccess = {
                     val q = it.reply.questions.firstOrNull()
                     val question = q?.q?.ifBlank { null } ?: it.reply.text
-                    if (question.isNotBlank()) _turns.value = listOf(InterviewTurn(question, hint = q?.goodAnswerHint.orEmpty()))
-                    else _error.value = "没有拿到题目，请重试"
+                    if (question.isNotBlank()) {
+                        // 新一轮：清掉上一轮的题和复盘，聊天历史留着给 AI 当上下文。
+                        _turns.value = listOf(InterviewTurn(question, hint = q?.goodAnswerHint.orEmpty()))
+                        _review.value = ""
+                        sessionId = 0L
+                        persist()
+                        markInterviewStage()
+                    } else _error.value = "没有拿到题目，请重试"
                 },
                 onFailure = { _error.value = it.message ?: "出题失败" },
             )
             _busy.value = false
         }
+    }
+
+    /** 首次出题即推进岗位到面试阶段，首页统计和待办由状态机事件驱动刷新。 */
+    private suspend fun markInterviewStage() {
+        repo.advance(jobId, PipelineEvent.INTERVIEW, "模拟面试已开始")
     }
 
     fun submit(answer: String) {
@@ -64,6 +109,7 @@ class InterviewViewModel(app: Application, val jobId: Long) : AndroidViewModel(a
                     _turns.value = if (question.isNotBlank()) {
                         _turns.value.dropLast(1) + last + InterviewTurn(question, hint = next?.goodAnswerHint.orEmpty())
                     } else _turns.value.dropLast(1) + last
+                    persist()
                 },
                 onFailure = { _error.value = it.message ?: "追问失败" },
             )
@@ -81,9 +127,7 @@ class InterviewViewModel(app: Application, val jobId: Long) : AndroidViewModel(a
                 jobId = jobId, background = true, allowTools = false).fold(
                 onSuccess = {
                     _review.value = it.reply.text
-                    repo.saveInterview(InterviewSessionEntity(
-                        jobId = jobId, questionsJson = InterviewStore.encode(_turns.value), review = _review.value,
-                    ))
+                    persist(it.reply.text)
                 },
                 onFailure = { _error.value = it.message ?: "复盘失败，回答已保留在本地" },
             )

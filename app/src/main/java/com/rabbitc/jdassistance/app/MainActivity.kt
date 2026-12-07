@@ -22,6 +22,7 @@ import com.rabbitc.jdassistance.domain.pipeline.Stage
 import com.rabbitc.jdassistance.ui.base.BaseActivity
 import com.rabbitc.jdassistance.ui.job.JobDetailActivity
 import com.rabbitc.jdassistance.ui.job.JobImportActivity
+import com.rabbitc.jdassistance.ui.resume.ResumeStructureActivity
 import com.rabbitc.jdassistance.ui.settings.SettingsActivity
 import kotlinx.coroutines.launch
 
@@ -54,6 +55,7 @@ class MainActivity : BaseActivity() {
         binding.jobList.layoutManager = LinearLayoutManager(this)
         binding.jobList.adapter = jobAdapter
 
+        binding.btnResume.setOnClickListener { open(ResumeStructureActivity::class.java) }
         binding.btnSettings.setOnClickListener { open(SettingsActivity::class.java) }
         binding.btnAdd.setOnClickListener { openImport() }
         binding.btnImportMain.setOnClickListener { openImport() }
@@ -66,6 +68,7 @@ class MainActivity : BaseActivity() {
 
     override fun onResume() {
         super.onResume()
+        vm.refreshWeekly()
         if (sharedText.isNotBlank()) {
             val text = sharedText
             sharedText = ""

@@ -10,6 +10,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
 
 class HomeViewModel(app: Application) : AndroidViewModel(app) {
     private val repo = AppRepository.get(app)
@@ -21,14 +23,27 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
     val weekly = MutableStateFlow<WeeklyReport?>(null)
 
     init {
-        viewModelScope.launch { weekly.value = repo.weeklyReport() }
+        refreshWeekly()
+    }
+
+    /** 页面回到前台或状态变更后再读一次：周报由状态机事件驱动，不是一次性的。 */
+    fun refreshWeekly() {
+        viewModelScope.launch {
+            weekly.value = withContext(Dispatchers.IO) { repo.weeklyReport() }
+        }
     }
 
     fun advance(jobId: Long, event: PipelineEvent) {
-        viewModelScope.launch { repo.advance(jobId, event) }
+        viewModelScope.launch {
+            repo.advance(jobId, event)
+            refreshWeekly()
+        }
     }
 
     fun delete(jobId: Long) {
-        viewModelScope.launch { repo.deleteJob(jobId) }
+        viewModelScope.launch {
+            repo.deleteJob(jobId)
+            refreshWeekly()
+        }
     }
 }

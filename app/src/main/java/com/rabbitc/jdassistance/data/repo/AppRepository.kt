@@ -201,20 +201,25 @@ class AppRepository(context: Context) {
     ): Result<CommuteResult> = runCatching {
         val fields = JdFields.from(db.jobDao().get(jobId)?.fieldsJson.orEmpty())
         val targetCity = city.ifBlank { fields.city }
-        val network = metro.find(targetCity) ?: return@runCatching degrade(origin, destination, false)
-        val from = MetroPlaces.matchStation(network, origin)
-            ?: return@runCatching degrade(origin, destination, false)
+        // 用户手填起点优先；为空时用设置的家。AI 工具不能把 JD 地址塞进 origin。
+        val profile = db.profileDao().get()
+        val home = origin.takeIf { it.isNotBlank() }
+            ?: profile?.homeStation?.takeIf { it.isNotBlank() }
+            ?: profile?.homeAddress.orEmpty()
+        val network = metro.find(targetCity) ?: return@runCatching degrade(home, destination, false)
+        val from = MetroPlaces.matchStation(network, home)
+            ?: return@runCatching degrade(home, destination, false)
         val candidates = listOf(destination) + JdParser.addressHints(fields).map { it.value }
         val to = candidates.firstNotNullOfOrNull { MetroPlaces.matchStation(network, it) }
-            ?: return@runCatching degrade(origin, destination, false)
+            ?: return@runCatching degrade(home, destination, false)
         val result = estimateMetro(network, from, to)
         if (!result.degraded) {
             db.commuteDao().insert(com.rabbitc.jdassistance.data.db.CommuteEstimateEntity(
-                jobId = jobId, origin = origin, destination = destination,
+                jobId = jobId, origin = from.station, destination = to.station,
                 city = network.city, mode = result.mode.name,
                 routeSummary = result.routeSummary, minutes = result.minutes,
                 transfers = result.transfers, walkKm = result.walkKm, fare = result.fare,
-                cacheKey = commuteCacheKey(origin, destination, result.mode, network.version),
+                cacheKey = commuteCacheKey(from.station, to.station, result.mode, network.version),
             ))
         }
         result
@@ -365,13 +370,16 @@ class AppRepository(context: Context) {
         }
 
         val reply = JsonReply.parse(raw)
+        // 面试官常只返回 questions（text 为空），落库必须把题目写进去，
+        // 否则下一轮历史里 assistant 是空消息，模型不知道问过什么。
+        val storedText = reply.text.ifBlank { reply.questions.joinToString("\n") { it.q } }
         val assistantId = db.messageDao().insert(AiMessageEntity(
-            sessionKey = sessionKey, role = "assistant", content = reply.text,
+            sessionKey = sessionKey, role = "assistant", content = storedText,
         ))
         val toolResult = reply.toolCall?.let { executeTool(it, jobId) }
         scheduleCompaction(sessionKey, fullHistory + listOf(
             StoredMessage("user", currentText, id = userId, createdAt = now()),
-            StoredMessage("assistant", reply.text, id = assistantId, createdAt = now()),
+            StoredMessage("assistant", storedText, id = assistantId, createdAt = now()),
         ))
         AskResult(
             reply = reply,
@@ -443,7 +451,7 @@ class AppRepository(context: Context) {
                 else {
                     val profile = db.profileDao().get() ?: UserProfileEntity()
                     val result = estimateCommute(
-                        id, call.arguments["origin"] ?: profile.homeStation,
+                        id, profile.homeStation.ifBlank { profile.homeAddress },
                         call.arguments["destination"].orEmpty(),
                         call.arguments["city"] ?: profile.city,
                     )
@@ -540,6 +548,9 @@ class AppRepository(context: Context) {
     }
 
     suspend fun saveInterview(session: InterviewSessionEntity) = db.interviewDao().insert(session)
+
+    /** 同一场面试的后续轮次更新原记录，避免退出后再次进入拿到旧题目。 */
+    suspend fun updateInterview(session: InterviewSessionEntity) = db.interviewDao().update(session)
 
     fun interviews(jobId: Long): Flow<List<InterviewSessionEntity>> = db.interviewDao().flowForJob(jobId)
 

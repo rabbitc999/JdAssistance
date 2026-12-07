@@ -544,12 +544,12 @@
 
     <style name="QqBubble.Ai">
         <item name="android:background">@drawable/bg_bubble_ai</item>
-        <item name="android:textColor">?attr/mcBubbleDeep</item>
+        <item name="android:textColor">@color/qq_bubble_ai_text</item>
     </style>
 
     <style name="QqBubble.User">
         <item name="android:background">@drawable/bg_bubble_user</item>
-        <item name="android:textColor">?attr/mcAccentDeep</item>
+        <item name="android:textColor">@color/qq_bubble_ai_text</item>
     </style>
 
 </resources>

@@ -25,7 +25,7 @@ class ResumeViewModel(app: Application, val jobId: Long) : AndroidViewModel(app)
     fun save(text: String) {
         viewModelScope.launch {
             repo.saveResume(text)
-            _status.value = "已保存为新版本"
+            _status.value = "已保存主简历"
         }
     }
 
@@ -67,7 +67,7 @@ class ResumeViewModel(app: Application, val jobId: Long) : AndroidViewModel(app)
             _busy.value = true
             repo.applyResumePatches(chosen).fold(
                 onSuccess = {
-                    _status.value = "已写入简历 v${it.version}"
+                    _status.value = "已写入改写"
                     _patches.value = emptyList()
                     _selected.value = emptySet()
                 },

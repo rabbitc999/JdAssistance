@@ -119,7 +119,7 @@ class ResumeOtherSectionActivity : BaseActivity() {
             runCatching {
                 repo.saveResumeStructure(withName(name))
             }.onSuccess {
-                Toast.makeText(this@ResumeOtherSectionActivity, "已保存（简历 v${it.version}）", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@ResumeOtherSectionActivity, "已保存", Toast.LENGTH_SHORT).show()
                 finish()
             }.onFailure { showStatus(it.message ?: "保存失败") }
         }
@@ -131,7 +131,7 @@ class ResumeOtherSectionActivity : BaseActivity() {
             if (sectionIndex in sections.indices) sections.removeAt(sectionIndex)
             runCatching { repo.saveResumeStructure(structure.copy(customSections = sections)) }
                 .onSuccess {
-                    Toast.makeText(this@ResumeOtherSectionActivity, "分区已删除（简历 v${it.version}）", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@ResumeOtherSectionActivity, "分区已删除", Toast.LENGTH_SHORT).show()
                     finish()
                 }
                 .onFailure { showStatus(it.message ?: "删除失败") }

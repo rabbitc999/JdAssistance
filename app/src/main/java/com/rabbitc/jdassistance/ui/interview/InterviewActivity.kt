@@ -94,7 +94,7 @@ private class TurnAdapter : RecyclerView.Adapter<TurnAdapter.VH>() {
 
     override fun onBindViewHolder(holder: VH, position: Int) {
         val turn = items[position]
-        holder.binding.turnIndex.text = "第 ${position + 1} 题"
+        holder.binding.turnIndex.text = "模拟题目"
         holder.binding.questionText.text = turn.question
         holder.binding.turnHint.isVisible = turn.hint.isNotBlank()
         holder.binding.turnHint.text = "答题要点：${turn.hint}"

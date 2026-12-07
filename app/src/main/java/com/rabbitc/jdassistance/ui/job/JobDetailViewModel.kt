@@ -26,6 +26,7 @@ class JobDetailViewModel(app: Application, val jobId: Long) : AndroidViewModel(a
 
     private val _job = MutableStateFlow<JobPostingEntity?>(null)
     val job: StateFlow<JobPostingEntity?> = _job
+    val profile = repo.profile.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
     val score = repo.score(jobId).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
     val commute = repo.commute(jobId).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
     private val _stage = MutableStateFlow(Stage.SAVED)
@@ -44,6 +45,11 @@ class JobDetailViewModel(app: Application, val jobId: Long) : AndroidViewModel(a
     val lastQuestion: StateFlow<String> = _lastQuestion
 
     init {
+        reloadStage()
+    }
+
+    /** 从面试页/简历页返回时重新读阶段，让岗位卡片和待办保持同步。 */
+    fun reloadStage() {
         viewModelScope.launch {
             _job.value = repo.getJob(jobId)
             repo.applications.first().firstOrNull { it.jobId == jobId }?.let {

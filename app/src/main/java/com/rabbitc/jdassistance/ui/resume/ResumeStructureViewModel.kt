@@ -22,12 +22,16 @@ class ResumeStructureViewModel(app: Application) : AndroidViewModel(app) {
     /** 导入成功后通知页面重新填充表单，避免旧输入框内容覆盖刚导入的事实。 */
     private val _reloadToken = MutableStateFlow(0)
     val reloadToken: StateFlow<Int> = _reloadToken
+    /** 只有从 Room 读到真实数据后才允许页面首次填充，避免被 EMPTY 占位值锁死。 */
+    private val _loaded = MutableStateFlow(false)
+    val loaded: StateFlow<Boolean> = _loaded
 
     init {
         // 持续观察事实库：从条目 / 分区编辑页返回后列表要立即刷新。
         viewModelScope.launch {
             repo.resume.collect { entity ->
                 entity?.let { _structure.value = ResumeStructure.from(it.structuredJson) }
+                _loaded.value = true
             }
         }
     }
@@ -41,7 +45,7 @@ class ResumeStructureViewModel(app: Application) : AndroidViewModel(app) {
             runCatching { repo.saveResumeStructure(value) }
                 .onSuccess {
                     _structure.value = value
-                    _status.value = "结构已保存（简历 v${it.version}）"
+                    _status.value = "结构已保存"
                 }
                 .onFailure { _status.value = it.message ?: "保存失败" }
         }
@@ -52,7 +56,7 @@ class ResumeStructureViewModel(app: Application) : AndroidViewModel(app) {
             runCatching { repo.saveResumeDraft(ResumeRenderer.render(value), value) }
                 .onSuccess {
                     _structure.value = value
-                    _status.value = "已按结构生成主稿（简历 v${it.version}）"
+                    _status.value = "已按结构生成主稿"
                 }
                 .onFailure { _status.value = it.message ?: "生成失败" }
         }
@@ -68,7 +72,7 @@ class ResumeStructureViewModel(app: Application) : AndroidViewModel(app) {
             runCatching { repo.saveResumeStructure(parsed) }
                 .onSuccess {
                     _structure.value = parsed
-                    _status.value = "已导入简历结构（简历 v${it.version}）"
+                    _status.value = "已导入简历结构"
                     _reloadToken.value++
                 }
                 .onFailure { _status.value = it.message ?: "导入失败" }
