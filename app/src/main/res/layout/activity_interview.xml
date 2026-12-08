@@ -73,6 +73,12 @@
 
             <TextView android:id="@+id/sessionInfo"
                 android:layout_marginTop="@dimen/gap_8" style="@style/QqMuted" android:layout_width="match_parent" android:visibility="gone" />
+            <TextView android:id="@+id/btnClearHistory"
+                style="@style/QqLinkText.Danger"
+                android:layout_width="wrap_content"
+                android:layout_marginTop="@dimen/gap_2"
+                android:text="@string/clear_interview_history"
+                android:visibility="gone" />
             <TextView android:id="@+id/errorBanner" style="@style/QqInfoBanner.Danger" android:layout_width="match_parent" android:layout_marginTop="@dimen/gap_8" android:visibility="gone" />
         </LinearLayout>
     </ScrollView>

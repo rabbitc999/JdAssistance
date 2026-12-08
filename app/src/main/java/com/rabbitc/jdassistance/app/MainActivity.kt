@@ -11,6 +11,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.rabbitc.jdassistance.R
 import com.rabbitc.jdassistance.app.vm.HomeViewModel
 import com.rabbitc.jdassistance.data.db.ApplicationEntity
 import com.rabbitc.jdassistance.data.db.JobPostingEntity
@@ -36,9 +37,12 @@ class MainActivity : BaseActivity() {
     private val vm: HomeViewModel by viewModels()
 
     private val todoAdapter = TodoAdapter()
-    private val jobAdapter = JobAdapter { jobId ->
-        startActivity(Intent(this, JobDetailActivity::class.java).putExtra("jobId", jobId))
-    }
+    private val jobAdapter = JobAdapter(
+        onClick = { jobId ->
+            startActivity(Intent(this, JobDetailActivity::class.java).putExtra("jobId", jobId))
+        },
+        onDelete = { jobId, title -> confirmDelete(jobId, title) },
+    )
 
     private var sharedText = ""
 
@@ -136,6 +140,18 @@ class MainActivity : BaseActivity() {
         })
     }
 
+    /** 删除不可撤销，必须先确认；确认文案明确列出会一起删掉的数据。 */
+    private fun confirmDelete(jobId: Long, title: String) {
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            .setTitle(getString(R.string.delete_job_confirm_title))
+            .setMessage(
+                "「${title}」\n\n" + getString(R.string.delete_job_confirm_message),
+            )
+            .setNegativeButton(R.string.delete_job_cancel, null)
+            .setPositiveButton(R.string.delete_job_confirm) { _, _ -> vm.delete(jobId) }
+            .show()
+    }
+
     private fun openImport(text: String? = null) {
         val intent = Intent(this, JobImportActivity::class.java)
         if (!text.isNullOrBlank()) intent.putExtra("initialText", text)
@@ -179,7 +195,10 @@ private class TodoAdapter : RecyclerView.Adapter<TodoAdapter.VH>() {
     class VH(val binding: ItemTodoBinding) : RecyclerView.ViewHolder(binding.root)
 }
 
-private class JobAdapter(private val onClick: (Long) -> Unit) : RecyclerView.Adapter<JobAdapter.VH>() {
+private class JobAdapter(
+    private val onClick: (Long) -> Unit,
+    private val onDelete: (Long, String) -> Unit,
+) : RecyclerView.Adapter<JobAdapter.VH>() {
     private val items = mutableListOf<JobRow>()
 
     fun submit(list: List<JobRow>) {
@@ -202,6 +221,7 @@ private class JobAdapter(private val onClick: (Long) -> Unit) : RecyclerView.Ada
         holder.binding.jobNextAction.text = row.nextAction
         holder.binding.jobStage.text = row.stage
         holder.binding.jobCard.setOnClickListener { onClick(row.id) }
+        holder.binding.jobDelete.setOnClickListener { onDelete(row.id, row.title) }
     }
 
     class VH(val binding: ItemJobCardBinding) : RecyclerView.ViewHolder(binding.root)

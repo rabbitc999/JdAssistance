@@ -12,6 +12,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.rabbitc.jdassistance.R
 import com.rabbitc.jdassistance.databinding.ActivityResumeStructureBinding
 import com.rabbitc.jdassistance.databinding.ItemCustomSectionBinding
 import com.rabbitc.jdassistance.databinding.ItemResumeEntryBinding
@@ -19,6 +20,8 @@ import com.rabbitc.jdassistance.domain.resume.ResumeCustomSection
 import com.rabbitc.jdassistance.domain.resume.ResumeEntry
 import com.rabbitc.jdassistance.domain.resume.ResumeSection
 import com.rabbitc.jdassistance.domain.resume.ResumeStructure
+import com.rabbitc.jdassistance.domain.resume.withoutCustomSection
+import com.rabbitc.jdassistance.domain.resume.withoutEntry
 import com.rabbitc.jdassistance.ui.base.BaseActivity
 import com.rabbitc.jdassistance.ui.base.vmFactory
 import kotlinx.coroutines.launch
@@ -41,10 +44,22 @@ class ResumeStructureActivity : BaseActivity() {
         }
     }
 
-    private val projectAdapter = EntryAdapter { openEntry(ResumeSection.PROJECT, it) }
-    private val workAdapter = EntryAdapter { openEntry(ResumeSection.WORK, it) }
-    private val schoolAdapter = EntryAdapter { openEntry(ResumeSection.SCHOOL, it) }
-    private val customAdapter = SectionAdapter { openSection(it) }
+    private val projectAdapter = EntryAdapter(
+        { openEntry(ResumeSection.PROJECT, it) },
+        { confirmDeleteEntry(ResumeSection.PROJECT, it) },
+    )
+    private val workAdapter = EntryAdapter(
+        { openEntry(ResumeSection.WORK, it) },
+        { confirmDeleteEntry(ResumeSection.WORK, it) },
+    )
+    private val schoolAdapter = EntryAdapter(
+        { openEntry(ResumeSection.SCHOOL, it) },
+        { confirmDeleteEntry(ResumeSection.SCHOOL, it) },
+    )
+    private val customAdapter = SectionAdapter(
+        { openSection(it) },
+        { confirmDeleteSection(it) },
+    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -73,6 +88,29 @@ class ResumeStructureActivity : BaseActivity() {
         binding.btnAddOtherSection.setOnClickListener { openSection(-1) }
 
         observe()
+    }
+
+    /** 删除前必须确认；用 collect() 保留用户尚未保存的表单字段，只移除目标条目。 */
+    private fun confirmDeleteEntry(section: ResumeSection, index: Int) {
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.delete_entry_confirm_title)
+            .setMessage(R.string.delete_entry_confirm_message)
+            .setNegativeButton(R.string.delete_cancel, null)
+            .setPositiveButton(R.string.delete_confirm) { _, _ ->
+                vm.saveStructure(collect().withoutEntry(section, index))
+            }
+            .show()
+    }
+
+    private fun confirmDeleteSection(index: Int) {
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.delete_section_confirm_title)
+            .setMessage(R.string.delete_section_confirm_message)
+            .setNegativeButton(R.string.delete_cancel, null)
+            .setPositiveButton(R.string.delete_confirm) { _, _ ->
+                vm.saveStructure(collect().withoutCustomSection(index))
+            }
+            .show()
     }
 
     private fun openSection(index: Int) {
@@ -154,6 +192,7 @@ class ResumeStructureActivity : BaseActivity() {
 
     private class EntryAdapter(
         private val onClick: (Int) -> Unit,
+        private val onDelete: (Int) -> Unit,
     ) : RecyclerView.Adapter<EntryAdapter.VH>() {
         private val items = mutableListOf<ResumeEntry>()
 
@@ -174,6 +213,10 @@ class ResumeStructureActivity : BaseActivity() {
             holder.binding.entrySub.text = listOf(entry.role, entry.period)
                 .filter { it.isNotBlank() }.joinToString(" · ").ifBlank { "点开编辑" }
             holder.itemView.setOnClickListener { onClick(holder.bindingAdapterPosition) }
+            holder.binding.entryDelete.setOnClickListener {
+                val pos = holder.bindingAdapterPosition
+                if (pos != RecyclerView.NO_POSITION) onDelete(pos)
+            }
         }
 
         class VH(val binding: ItemResumeEntryBinding) : RecyclerView.ViewHolder(binding.root)
@@ -181,6 +224,7 @@ class ResumeStructureActivity : BaseActivity() {
 
     private class SectionAdapter(
         private val onClick: (Int) -> Unit,
+        private val onDelete: (Int) -> Unit,
     ) : RecyclerView.Adapter<SectionAdapter.VH>() {
         private val items = mutableListOf<ResumeCustomSection>()
 
@@ -200,6 +244,10 @@ class ResumeStructureActivity : BaseActivity() {
             holder.binding.sectionTitle.text = section.name.ifBlank { "（未命名分区）" }
             holder.binding.sectionSub.text = "${section.entries.size} 条经历 · 点开编辑"
             holder.itemView.setOnClickListener { onClick(holder.bindingAdapterPosition) }
+            holder.binding.sectionDelete.setOnClickListener {
+                val pos = holder.bindingAdapterPosition
+                if (pos != RecyclerView.NO_POSITION) onDelete(pos)
+            }
         }
 
         class VH(val binding: ItemCustomSectionBinding) : RecyclerView.ViewHolder(binding.root)

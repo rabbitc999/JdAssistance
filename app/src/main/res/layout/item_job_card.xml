@@ -66,10 +66,14 @@
         android:text="已保存" />
 
     <ImageView
-        android:layout_width="16dp"
-        android:layout_height="16dp"
+        android:id="@+id/jobDelete"
+        android:layout_width="@dimen/head_icon_size"
+        android:layout_height="@dimen/head_icon_size"
         android:layout_marginStart="@dimen/gap_6"
-        android:src="@drawable/ic_chevron_right"
-        android:tint="@color/qq_muted"
-        android:contentDescription="@null" />
+        android:background="@drawable/bg_icon_ripple"
+        android:src="@drawable/ic_delete"
+        android:scaleType="centerInside"
+        android:padding="9dp"
+        android:tint="@color/qq_danger"
+        android:contentDescription="@string/delete_job" />
 </LinearLayout>

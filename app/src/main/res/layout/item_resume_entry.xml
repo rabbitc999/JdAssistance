@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 简历经历条目：标题 + 摘要 + 删除入口（危险色图标，与投递看板同口径） -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
     android:layout_marginTop="@dimen/gap_8"
     android:background="@drawable/bg_field"
     android:paddingStart="@dimen/gap_12"
@@ -10,14 +12,33 @@
     android:paddingEnd="@dimen/gap_12"
     android:paddingBottom="@dimen/gap_10">
 
-    <TextView
-        android:id="@+id/entryTitle"
-        style="@style/QqRowTitle"
-        android:text="条目名称" />
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/entrySub"
-        style="@style/QqRowSub"
-        android:layout_marginTop="@dimen/gap_2"
-        android:text="角色 · 时间" />
+        <TextView
+            android:id="@+id/entryTitle"
+            style="@style/QqRowTitle"
+            android:text="条目名称" />
+
+        <TextView
+            android:id="@+id/entrySub"
+            style="@style/QqRowSub"
+            android:layout_marginTop="@dimen/gap_2"
+            android:text="角色 · 时间" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/entryDelete"
+        android:layout_width="@dimen/head_icon_size"
+        android:layout_height="@dimen/head_icon_size"
+        android:layout_marginStart="@dimen/gap_6"
+        android:background="@drawable/bg_icon_ripple"
+        android:src="@drawable/ic_delete"
+        android:scaleType="centerInside"
+        android:padding="9dp"
+        android:tint="@color/qq_danger"
+        android:contentDescription="@string/delete_resume_entry" />
 </LinearLayout>

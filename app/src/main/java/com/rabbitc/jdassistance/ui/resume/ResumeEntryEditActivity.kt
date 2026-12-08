@@ -3,6 +3,7 @@ package com.rabbitc.jdassistance.ui.resume
 import android.os.Bundle
 import android.widget.Toast
 import androidx.core.view.isVisible
+import com.rabbitc.jdassistance.R
 import androidx.lifecycle.lifecycleScope
 import com.rabbitc.jdassistance.data.repo.AppRepository
 import com.rabbitc.jdassistance.databinding.ActivityResumeEntryEditBinding
@@ -10,6 +11,7 @@ import com.rabbitc.jdassistance.domain.resume.ResumeEntry
 import com.rabbitc.jdassistance.domain.resume.ResumeRenderer
 import com.rabbitc.jdassistance.domain.resume.ResumeSection
 import com.rabbitc.jdassistance.domain.resume.ResumeStructure
+import com.rabbitc.jdassistance.domain.resume.withoutEntry
 import com.rabbitc.jdassistance.ui.base.BaseActivity
 import kotlinx.coroutines.launch
 import java.util.UUID
@@ -34,6 +36,8 @@ class ResumeEntryEditActivity : BaseActivity() {
 
         binding.btnBack.setOnClickListener { finish() }
         binding.btnSaveEntry.setOnClickListener { save() }
+        binding.btnDeleteEntry.isVisible = index in entriesOf(structure).indices
+        binding.btnDeleteEntry.setOnClickListener { confirmDelete() }
 
         val entries = entriesOf(structure)
         entries.getOrNull(index)?.let { entry ->
@@ -55,6 +59,27 @@ class ResumeEntryEditActivity : BaseActivity() {
     }
 
     private fun text(value: android.widget.EditText): String = value.text?.toString()?.trim().orEmpty()
+
+    private fun confirmDelete() {
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.delete_entry_confirm_title)
+            .setMessage(R.string.delete_entry_confirm_message)
+            .setNegativeButton(R.string.delete_cancel, null)
+            .setPositiveButton(R.string.delete_confirm) { _, _ ->
+                lifecycleScope.launch {
+                    runCatching {
+                        repo.saveResumeStructure(structure.withoutEntry(section, index, sectionIndex))
+                    }.onSuccess {
+                        Toast.makeText(this@ResumeEntryEditActivity, "已删除", Toast.LENGTH_SHORT).show()
+                        finish()
+                    }.onFailure {
+                        binding.statusBanner.isVisible = true
+                        binding.statusBanner.text = it.message ?: "删除失败"
+                    }
+                }
+            }
+            .show()
+    }
 
     private fun save() {
         val title = text(binding.eTitle)

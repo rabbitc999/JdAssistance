@@ -114,6 +114,22 @@ class JobDetailViewModel(app: Application, val jobId: Long) : AndroidViewModel(a
         }
     }
 
+    /** 清空当前模式的对话：消息与摘要一起删，只清教练或搭子其中一个会话。 */
+    fun clearChat(buddy: Boolean) {
+        viewModelScope.launch {
+            val key = if (buddy) "job:$jobId:buddy" else "job:$jobId:coach"
+            runCatching { repo.clearSession(key) }
+                .onSuccess {
+                    _lastQuestion.value = ""
+                    _answer.value = ""
+                    _toolNote.value = ""
+                    _notice.value = null
+                    _error.value = null
+                }
+                .onFailure { _error.value = it.message ?: "清空对话失败" }
+        }
+    }
+
     fun advance(event: PipelineEvent) {
         viewModelScope.launch {
             if (repo.advance(jobId, event)) {

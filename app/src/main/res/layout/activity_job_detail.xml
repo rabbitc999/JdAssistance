@@ -177,6 +177,12 @@
 
                 <TextView android:id="@+id/modeHint" style="@style/QqMuted" android:layout_width="match_parent" android:text="判断、解释、改写建议。" />
 
+                <TextView android:id="@+id/btnClearChat"
+                    style="@style/QqLinkText.Danger"
+                    android:layout_width="wrap_content"
+                    android:layout_marginTop="@dimen/gap_2"
+                    android:text="@string/clear_chat_history" />
+
                 <TextView android:id="@+id/chatEmpty" style="@style/QqMuted" android:layout_width="match_parent" android:layout_marginTop="@dimen/gap_12" android:text="在底部输入一个问题，回答会按当前岗位上下文生成。" />
 
                 <androidx.recyclerview.widget.RecyclerView

@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 自定义分区：名称 + 条目数 + 删除入口（分区连同其全部经历一起删） -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
     android:layout_marginTop="@dimen/gap_8"
     android:background="@drawable/bg_field"
     android:paddingStart="@dimen/gap_12"
@@ -10,14 +12,33 @@
     android:paddingEnd="@dimen/gap_12"
     android:paddingBottom="@dimen/gap_10">
 
-    <TextView
-        android:id="@+id/sectionTitle"
-        style="@style/QqRowTitle"
-        android:text="分区名称" />
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/sectionSub"
-        style="@style/QqRowSub"
-        android:layout_marginTop="@dimen/gap_2"
-        android:text="0 条经历 · 点开编辑" />
+        <TextView
+            android:id="@+id/sectionTitle"
+            style="@style/QqRowTitle"
+            android:text="分区名称" />
+
+        <TextView
+            android:id="@+id/sectionSub"
+            style="@style/QqRowSub"
+            android:layout_marginTop="@dimen/gap_2"
+            android:text="0 条经历 · 点开编辑" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/sectionDelete"
+        android:layout_width="@dimen/head_icon_size"
+        android:layout_height="@dimen/head_icon_size"
+        android:layout_marginStart="@dimen/gap_6"
+        android:background="@drawable/bg_icon_ripple"
+        android:src="@drawable/ic_delete"
+        android:scaleType="centerInside"
+        android:padding="9dp"
+        android:tint="@color/qq_danger"
+        android:contentDescription="@string/delete_resume_section" />
 </LinearLayout>

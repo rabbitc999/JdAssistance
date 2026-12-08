@@ -34,6 +34,14 @@ class InterviewActivity : BaseActivity() {
         binding.turnList.adapter = turnAdapter
 
         binding.btnBack.setOnClickListener { finish() }
+        binding.btnClearHistory.setOnClickListener {
+            com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                .setTitle("清空面试记录？")
+                .setMessage("会删除该岗位的全部模拟面试记录与面试对话，删除后无法恢复。")
+                .setNegativeButton("取消", null)
+                .setPositiveButton("清空") { _, _ -> vm.clearHistory() }
+                .show()
+        }
         binding.btnStart.setOnClickListener { vm.start() }
         binding.btnFinish.setOnClickListener { vm.finish() }
         binding.btnSubmit.setOnClickListener {
@@ -59,6 +67,7 @@ class InterviewActivity : BaseActivity() {
                 launch { vm.sessions.collect { s ->
                     binding.sessionInfo.isVisible = s.isNotEmpty()
                     binding.sessionInfo.text = "本机已保存 ${s.size} 次面试记录"
+                    binding.btnClearHistory.isVisible = s.isNotEmpty()
                 } }
                 launch { vm.review.collect {
                     binding.reviewCard.isVisible = it.isNotBlank()

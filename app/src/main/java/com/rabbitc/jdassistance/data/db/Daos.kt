@@ -8,6 +8,12 @@ import androidx.room.Transaction
 import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
 
+/**
+ * 岗位会话 key 前缀。必须带结尾冒号：sessionKey 形如 "job:12:coach"，
+ * 只写 "job:1%" 会在删 job 1 时把 job 12 的聊天一起删掉。
+ */
+fun jobSessionPrefix(jobId: Long): String = "job:$jobId:%"
+
 @Dao
 interface ProfileDao {
     @Query("SELECT * FROM user_profile WHERE id = 1")
@@ -160,6 +166,9 @@ interface InterviewDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(items: List<InterviewSessionEntity>)
 
+    @Query("DELETE FROM interview_session WHERE jobId = :jobId")
+    suspend fun deleteForJob(jobId: Long)
+
     @Query("DELETE FROM interview_session")
     suspend fun clear()
 }
@@ -178,6 +187,13 @@ interface MessageDao {
 
     @Query("DELETE FROM ai_message WHERE sessionKey = :key")
     suspend fun clear(key: String)
+
+    /**
+     * 按岗位删除聊天：sessionKey 形如 "job:12:coach"。
+     * LIKE 前缀匹配必须用 'job:12:%'（带结尾冒号），否则 job:1 会误删 job:12 的会话。
+     */
+    @Query("DELETE FROM ai_message WHERE sessionKey LIKE :prefix")
+    suspend fun deleteByJobPrefix(prefix: String)
 
     @Query("SELECT * FROM ai_message ORDER BY id")
     suspend fun all(): List<AiMessageEntity>
@@ -199,6 +215,10 @@ interface SessionSummaryDao {
 
     @Query("DELETE FROM ai_session_summary WHERE sessionKey = :key")
     suspend fun delete(key: String)
+
+    /** 与 MessageDao 同口径：前缀带结尾冒号，避免删掉 id 互为前缀的岗位。 */
+    @Query("DELETE FROM ai_session_summary WHERE sessionKey LIKE :prefix")
+    suspend fun deleteByJobPrefix(prefix: String)
 
     @Query("SELECT * FROM ai_session_summary ORDER BY sessionKey")
     suspend fun all(): List<SessionSummaryEntity>

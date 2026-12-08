@@ -77,6 +77,14 @@ class JobDetailActivity : BaseActivity() {
             vm.askCoach(q, buddy)
             binding.questionInput.setText("")
         }
+        binding.btnClearChat.setOnClickListener {
+            com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                .setTitle("清空当前对话？")
+                .setMessage("会删除当前模式的聊天记录与上下文摘要，删除后无法恢复。另一种模式不受影响。")
+                .setNegativeButton("取消", null)
+                .setPositiveButton("清空") { _, _ -> vm.clearChat(buddy) }
+                .show()
+        }
         binding.chipCoach.setOnCheckedChangeListener { _, checked ->
             if (checked) {
                 buddy = false

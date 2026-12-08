@@ -1,6 +1,7 @@
 package com.rabbitc.jdassistance.data.repo
 
 import android.content.Context
+import androidx.room.withTransaction
 import com.rabbitc.jdassistance.ai.context.ConversationSummary
 import com.rabbitc.jdassistance.ai.context.JobContext
 import com.rabbitc.jdassistance.ai.context.ProfileContext
@@ -28,6 +29,7 @@ import com.rabbitc.jdassistance.data.db.ApplicationEventEntity
 import com.rabbitc.jdassistance.data.db.InterviewSessionEntity
 import com.rabbitc.jdassistance.data.db.JobPostingEntity
 import com.rabbitc.jdassistance.data.db.JobScoreEntity
+import com.rabbitc.jdassistance.data.db.jobSessionPrefix
 import com.rabbitc.jdassistance.data.db.MasterResumeEntity
 import com.rabbitc.jdassistance.data.db.SessionSummaryEntity
 import com.rabbitc.jdassistance.data.db.UserProfileEntity
@@ -559,6 +561,18 @@ class AppRepository(context: Context) {
         db.summaryDao().delete(sessionKey)
     }
 
+    /**
+     * 清空某个岗位的模拟面试历史：面试记录 + 面试官/复盘会话。
+     * 只删面试相关会话，不动教练/搭子对话；放在同一事务里，避免「记录没了聊天还在」。
+     */
+    suspend fun clearInterviewHistory(jobId: Long) {
+        db.withTransaction {
+            db.interviewDao().deleteForJob(jobId)
+            clearSession("job:$jobId:interviewer")
+            clearSession("job:$jobId:review")
+        }
+    }
+
     suspend fun messages(sessionKey: String): Flow<List<AiMessageEntity>> = db.messageDao().flow(sessionKey)
 
     suspend fun usageToday(): Int {
@@ -566,7 +580,19 @@ class AppRepository(context: Context) {
         return (db.usageDao().promptTokensSince(from) ?: 0).toInt()
     }
 
-    suspend fun deleteJob(jobId: Long) = db.jobDao().delete(jobId)
+    /**
+     * 删除岗位：聊天/摘要靠 sessionKey 关联，Room 外键级联不到，必须显式删。
+     * 三步放在同一事务里，避免「岗位没了但聊天还在」这种假删除。
+     */
+    suspend fun deleteJob(jobId: Long) {
+        val prefix = jobSessionPrefix(jobId)
+        db.withTransaction {
+            db.messageDao().deleteByJobPrefix(prefix)
+            db.summaryDao().deleteByJobPrefix(prefix)
+            // 评分 / 通勤 / 投递 / 事件 / 面试由外键 CASCADE 删除。
+            db.jobDao().delete(jobId)
+        }
+    }
 
     suspend fun exportBackup(): Result<String> = runCatching { backup.export() }
 

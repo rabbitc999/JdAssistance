@@ -58,6 +58,36 @@ data class ResumeCustomSection(
     val entries: List<ResumeEntry> = emptyList(),
 )
 
+/**
+ * 删除一条经历：按「分区 + 索引」定位，越界时原样返回，避免误删相邻条目。
+ * 返回新结构，由调用方落库（saveResumeStructure 会升版本）。
+ */
+fun ResumeStructure.withoutEntry(
+    section: ResumeSection,
+    index: Int,
+    sectionIndex: Int = -1,
+): ResumeStructure {
+    fun drop(list: List<ResumeEntry>): List<ResumeEntry> =
+        if (index in list.indices) list.filterIndexed { i, _ -> i != index } else list
+
+    return when (section) {
+        ResumeSection.PROJECT -> copy(projects = drop(projects))
+        ResumeSection.WORK -> copy(work = drop(work))
+        ResumeSection.SCHOOL -> copy(school = drop(school))
+        ResumeSection.CUSTOM -> {
+            if (sectionIndex !in customSections.indices) return this
+            copy(customSections = customSections.mapIndexed { i, custom ->
+                if (i == sectionIndex) custom.copy(entries = drop(custom.entries)) else custom
+            })
+        }
+    }
+}
+
+/** 删除整个自定义分区；索引越界时原样返回。 */
+fun ResumeStructure.withoutCustomSection(index: Int): ResumeStructure =
+    if (index !in customSections.indices) this
+    else copy(customSections = customSections.filterIndexed { i, _ -> i != index })
+
 /** 条目的归属分类，供编辑页复用。CUSTOM 时用 sectionIndex 定位具体分区。 */
 enum class ResumeSection(val label: String) {
     PROJECT("项目经历"), WORK("工作经历"), SCHOOL("教育经历"), CUSTOM("其他经历");

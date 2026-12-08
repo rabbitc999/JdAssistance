@@ -134,4 +134,20 @@ class InterviewViewModel(app: Application, val jobId: Long) : AndroidViewModel(a
             _busy.value = false
         }
     }
+
+    /** 清空面试记录与对应的对话/复盘会话；清空后回到「可以重新出题」的初始态。 */
+    fun clearHistory() {
+        viewModelScope.launch {
+            _busy.value = true
+            runCatching { repo.clearInterviewHistory(jobId) }
+                .onSuccess {
+                    _turns.value = emptyList()
+                    _review.value = ""
+                    _error.value = null
+                    sessionId = 0L
+                }
+                .onFailure { _error.value = it.message ?: "清空失败" }
+            _busy.value = false
+        }
+    }
 }

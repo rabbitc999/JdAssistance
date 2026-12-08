@@ -27,6 +27,8 @@ import com.rabbitc.jdassistance.domain.commute.degrade
 import com.rabbitc.jdassistance.domain.resume.ResumeFactLock
 import com.rabbitc.jdassistance.domain.resume.ResumePatch
 import com.rabbitc.jdassistance.domain.resume.ResumeTailor
+import com.rabbitc.jdassistance.domain.resume.withoutCustomSection
+import com.rabbitc.jdassistance.domain.resume.withoutEntry
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -240,5 +242,160 @@ class FeatureTest {
             200,
         )
         assertTrue(brief.length <= 200)
+    }
+
+    @Test
+    fun `删除岗位的会话前缀不会误伤相邻id`() {
+        val prefix = com.rabbitc.jdassistance.data.db.jobSessionPrefix(1)
+        assertEquals("job:1:%", prefix)
+        // LIKE 的 % 是通配；去掉它得到字面前缀再判断，语义与 SQL 一致。
+        val literal = prefix.removeSuffix("%")
+        assertEquals("job:1:", literal)
+        assertTrue("job:1:coach".startsWith(literal))
+        assertTrue("job:1:interviewer".startsWith(literal))
+        assertTrue("job:1:review".startsWith(literal))
+        assertFalse("job:12:coach".startsWith(literal))
+        assertFalse("job:10:buddy".startsWith(literal))
+    }
+
+    @Test
+    fun `删除岗位同时清理消息与摘要`() {
+        val repoFile = listOf(
+            java.io.File("app/src/main/java/com/rabbitc/jdassistance/data/repo/AppRepository.kt"),
+            java.io.File("src/main/java/com/rabbitc/jdassistance/data/repo/AppRepository.kt"),
+        ).firstOrNull { it.exists() } ?: return
+        val repoSource = repoFile.readText()
+        val deleteBlock = repoSource.substringAfter("suspend fun deleteJob")
+            .substringBefore("\n    suspend fun ")
+        assertTrue(deleteBlock.contains("db.withTransaction"))
+        assertTrue(deleteBlock.contains("messageDao().deleteByJobPrefix"))
+        assertTrue(deleteBlock.contains("summaryDao().deleteByJobPrefix"))
+        assertTrue(deleteBlock.contains("jobDao().delete(jobId)"))
+    }
+
+    @Test
+    fun `看板卡片提供删除入口且删除需确认`() {
+        val mainFile = listOf(
+            java.io.File("app/src/main/java/com/rabbitc/jdassistance/app/MainActivity.kt"),
+            java.io.File("src/main/java/com/rabbitc/jdassistance/app/MainActivity.kt"),
+        ).firstOrNull { it.exists() } ?: return
+        val main = mainFile.readText()
+        assertTrue(main.contains("jobDelete.setOnClickListener"))
+        assertTrue(main.contains("confirmDelete"))
+        assertTrue(main.contains("MaterialAlertDialogBuilder"))
+
+        val layoutFile = listOf(
+            java.io.File("app/src/main/res/layout/item_job_card.xml"),
+            java.io.File("src/main/res/layout/item_job_card.xml"),
+        ).firstOrNull { it.exists() } ?: return
+        val layout = layoutFile.readText()
+        assertTrue(layout.contains("@+id/jobDelete"))
+        assertTrue(layout.contains("@drawable/ic_delete"))
+    }
+
+    @Test
+    fun `删除简历条目按索引精确移除且不越界`() {
+        val a = com.rabbitc.jdassistance.domain.resume.ResumeEntry(id = "a", title = "A")
+        val b = com.rabbitc.jdassistance.domain.resume.ResumeEntry(id = "b", title = "B")
+        val c = com.rabbitc.jdassistance.domain.resume.ResumeEntry(id = "c", title = "C")
+        val base = com.rabbitc.jdassistance.domain.resume.ResumeStructure(
+            projects = listOf(a, b, c),
+            work = listOf(a),
+        )
+        val removed = base.withoutEntry(
+            com.rabbitc.jdassistance.domain.resume.ResumeSection.PROJECT, 1,
+        )
+        assertEquals(listOf(a, c), removed.projects)
+        // 只动目标分区，其他分区原样保留。
+        assertEquals(listOf(a), removed.work)
+        // 越界索引原样返回，避免误删。
+        assertEquals(base, base.withoutEntry(
+            com.rabbitc.jdassistance.domain.resume.ResumeSection.PROJECT, 99,
+        ))
+    }
+
+    @Test
+    fun `删除自定义分区按索引精确移除`() {
+        val custom = com.rabbitc.jdassistance.domain.resume.ResumeCustomSection(name = "社团")
+        val other = com.rabbitc.jdassistance.domain.resume.ResumeCustomSection(name = "证书")
+        val base = com.rabbitc.jdassistance.domain.resume.ResumeStructure(
+            customSections = listOf(custom, other),
+        )
+        assertEquals(listOf(other), base.withoutCustomSection(0).customSections)
+        assertEquals(base, base.withoutCustomSection(7))
+    }
+
+    @Test
+    fun `删除自定义分区内条目只动目标分区`() {
+        val e1 = com.rabbitc.jdassistance.domain.resume.ResumeEntry(id = "e1", title = "E1")
+        val e2 = com.rabbitc.jdassistance.domain.resume.ResumeEntry(id = "e2", title = "E2")
+        val base = com.rabbitc.jdassistance.domain.resume.ResumeStructure(
+            customSections = listOf(
+                com.rabbitc.jdassistance.domain.resume.ResumeCustomSection(name = "A", entries = listOf(e1, e2)),
+                com.rabbitc.jdassistance.domain.resume.ResumeCustomSection(name = "B", entries = listOf(e1)),
+            ),
+        )
+        val removed = base.withoutEntry(
+            com.rabbitc.jdassistance.domain.resume.ResumeSection.CUSTOM, 0, 0,
+        )
+        assertEquals(listOf(e2), removed.customSections[0].entries)
+        assertEquals(listOf(e1), removed.customSections[1].entries)
+    }
+
+    @Test
+    fun `清空面试历史实现使用精确删除而非岗位前缀`() {
+        val repoFile = listOf(
+            java.io.File("app/src/main/java/com/rabbitc/jdassistance/data/repo/AppRepository.kt"),
+            java.io.File("src/main/java/com/rabbitc/jdassistance/data/repo/AppRepository.kt"),
+        ).firstOrNull { it.exists() } ?: return
+        val repo = repoFile.readText()
+        val block = repo.substringAfter("suspend fun clearInterviewHistory", "")
+            .substringBefore("suspend fun messages", "")
+        assertTrue(block.contains("interviewDao().deleteForJob(jobId)"))
+        assertTrue(block.contains("clearSession(\"job:\$jobId:interviewer\")"))
+        assertTrue(block.contains("clearSession(\"job:\$jobId:review\")"))
+        // 绝不能用岗位前缀删，那会把教练/搭子对话一起删掉。
+        assertFalse(block.contains("deleteByJobPrefix"))
+    }
+
+    @Test
+    fun `清空对话只删当前模式会话`() {
+        val vmFile = listOf(
+            java.io.File("app/src/main/java/com/rabbitc/jdassistance/ui/job/JobDetailViewModel.kt"),
+            java.io.File("src/main/java/com/rabbitc/jdassistance/ui/job/JobDetailViewModel.kt"),
+        ).firstOrNull { it.exists() } ?: return
+        val vm = vmFile.readText()
+        val block = vm.substringAfter("fun clearChat", "").substringBefore("fun advance", "")
+        assertTrue(block.contains("job:\$jobId:buddy"))
+        assertTrue(block.contains("job:\$jobId:coach"))
+        assertTrue(block.contains("repo.clearSession(key)"))
+    }
+
+    @Test
+    fun `简历与面试删除入口均带确认框`() {
+        fun read(paths: List<String>): String = paths.map { java.io.File(it) }
+            .firstOrNull { it.exists() }?.readText().orEmpty()
+        val roots = listOf("app/src/main/java", "src/main/java")
+        fun kt(rel: String): String = read(roots.map { "$it/com/rabbitc/jdassistance/$rel" })
+        run {
+            val structure = kt("ui/resume/ResumeStructureActivity.kt")
+            assertTrue(structure.contains("confirmDeleteEntry"))
+            assertTrue(structure.contains("confirmDeleteSection"))
+            assertTrue(structure.contains("MaterialAlertDialogBuilder"))
+            val edit = kt("ui/resume/ResumeEntryEditActivity.kt")
+            assertTrue(edit.contains("confirmDelete"))
+            val section = kt("ui/resume/ResumeOtherSectionActivity.kt")
+            assertTrue(section.contains("confirmDeleteEntry"))
+        }
+        val interview = kt("ui/interview/InterviewActivity.kt")
+        assertTrue(interview.contains("btnClearHistory.setOnClickListener"))
+        assertTrue(interview.contains("MaterialAlertDialogBuilder"))
+        // 布局里删除图标确实存在。
+        val layoutEntry = read(listOf(
+            "app/src/main/res/layout/item_resume_entry.xml",
+            "src/main/res/layout/item_resume_entry.xml",
+        ))
+        assertTrue(layoutEntry.contains("@+id/entryDelete"))
+        assertTrue(layoutEntry.contains("@drawable/ic_delete"))
     }
 }

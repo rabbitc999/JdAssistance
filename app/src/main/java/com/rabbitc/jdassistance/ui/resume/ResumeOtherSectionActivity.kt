@@ -9,6 +9,7 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.rabbitc.jdassistance.R
 import com.rabbitc.jdassistance.data.repo.AppRepository
 import com.rabbitc.jdassistance.databinding.ActivityResumeOtherSectionBinding
 import com.rabbitc.jdassistance.databinding.ItemResumeEntryBinding
@@ -16,6 +17,7 @@ import com.rabbitc.jdassistance.domain.resume.ResumeCustomSection
 import com.rabbitc.jdassistance.domain.resume.ResumeEntry
 import com.rabbitc.jdassistance.domain.resume.ResumeSection
 import com.rabbitc.jdassistance.domain.resume.ResumeStructure
+import com.rabbitc.jdassistance.domain.resume.withoutEntry
 import com.rabbitc.jdassistance.ui.base.BaseActivity
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -27,7 +29,10 @@ import kotlinx.coroutines.launch
 class ResumeOtherSectionActivity : BaseActivity() {
     private lateinit var binding: ActivityResumeOtherSectionBinding
     private val repo by lazy { AppRepository.get(application) }
-    private val adapter = EntryAdapter { openEntry(it) }
+    private val adapter = EntryAdapter(
+        { openEntry(it) },
+        { confirmDeleteEntry(it) },
+    )
 
     private var structure = ResumeStructure.EMPTY
     private var sectionIndex = -1
@@ -44,7 +49,14 @@ class ResumeOtherSectionActivity : BaseActivity() {
 
         binding.btnBack.setOnClickListener { finish() }
         binding.btnSaveSection.setOnClickListener { saveName() }
-        binding.btnDeleteSection.setOnClickListener { deleteSection() }
+        binding.btnDeleteSection.setOnClickListener {
+            com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.delete_section_confirm_title)
+                .setMessage(R.string.delete_section_confirm_message)
+                .setNegativeButton(R.string.delete_cancel, null)
+                .setPositiveButton(R.string.delete_confirm) { _, _ -> deleteSection() }
+                .show()
+        }
         binding.btnAddEntry.setOnClickListener { openEntry(-1) }
         binding.chipClub.setOnClickListener { fillName("社团经历") }
         binding.chipAward.setOnClickListener { fillName("竞赛获奖") }
@@ -138,6 +150,27 @@ class ResumeOtherSectionActivity : BaseActivity() {
         }
     }
 
+    /** 删条目前先把输入框里的分区名落库，避免删除操作把用户的改名吞掉。 */
+    private fun confirmDeleteEntry(index: Int) {
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.delete_entry_confirm_title)
+            .setMessage(R.string.delete_entry_confirm_message)
+            .setNegativeButton(R.string.delete_cancel, null)
+            .setPositiveButton(R.string.delete_confirm) { _, _ ->
+                lifecycleScope.launch {
+                    runCatching {
+                        persistName()
+                        repo.saveResumeStructure(structure.withoutEntry(ResumeSection.CUSTOM, index, sectionIndex))
+                    }.onSuccess {
+                        structure = ResumeStructure.from(it.structuredJson)
+                        adapter.submit(currentEntries())
+                        Toast.makeText(this@ResumeOtherSectionActivity, "已删除", Toast.LENGTH_SHORT).show()
+                    }.onFailure { showStatus(it.message ?: "删除失败") }
+                }
+            }
+            .show()
+    }
+
     private fun openEntry(index: Int) {
         if (text(binding.sSectionName).isBlank()) {
             showStatus("先填分区名称")
@@ -163,6 +196,7 @@ class ResumeOtherSectionActivity : BaseActivity() {
 
     private class EntryAdapter(
         private val onClick: (Int) -> Unit,
+        private val onDelete: (Int) -> Unit,
     ) : RecyclerView.Adapter<EntryAdapter.VH>() {
         private val items = mutableListOf<ResumeEntry>()
 
@@ -183,6 +217,10 @@ class ResumeOtherSectionActivity : BaseActivity() {
             holder.binding.entrySub.text = listOf(entry.role, entry.period)
                 .filter { it.isNotBlank() }.joinToString(" · ").ifBlank { "点开编辑" }
             holder.itemView.setOnClickListener { onClick(holder.bindingAdapterPosition) }
+            holder.binding.entryDelete.setOnClickListener {
+                val pos = holder.bindingAdapterPosition
+                if (pos != RecyclerView.NO_POSITION) onDelete(pos)
+            }
         }
 
         class VH(val binding: ItemResumeEntryBinding) : RecyclerView.ViewHolder(binding.root)

@@ -15,6 +15,14 @@
             android:src="@drawable/ic_back" />
         <TextView style="@style/QqHeadTitle" android:text="编辑经历" />
         <TextView
+            android:id="@+id/btnDeleteEntry"
+            style="@style/QqLinkText.Danger"
+            android:layout_width="wrap_content"
+            android:layout_marginStart="@dimen/gap_6"
+            android:text="@string/delete_resume_entry"
+            android:visibility="gone" />
+
+        <TextView
             android:id="@+id/btnSaveEntry"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
